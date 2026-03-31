@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AgriHub Dashboard — Your personal farming command center.">
+    <meta name="theme-color" content="#10B981">
+    <title>Dashboard — AgriHub</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+
+<body>
+    <header class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand"><span class="brand-icon">🌾</span><a href="index.html" class="brand-text">Agri<span
+                        class="brand-accent">Hub</span></a></div>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a><a href="fertilizer.html">Fertilizer</a><a
+                    href="schemes.html">Schemes</a><a href="weather.html">Weather</a><a href="crop-advisor.html">Crop
+                    Advisor</a>
+            </nav>
+            <div class="nav-actions">
+                <select id="languageSelector" class="lang-select" aria-label="Select Language">
+                    <option value="en">🌐 English</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="mr">मराठी</option>
+                </select>
+                <div id="authButtons" class="hidden"><button class="btn-nav-outline" id="openLogin">Login</button></div>
+                <div id="userMenu" class="user-menu">
+                    <span class="user-greeting" id="userGreeting">👋 Hello</span>
+                    <button class="btn-nav-outline" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+            <button class="hamburger" id="hamburger"
+                aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+            <div class="user-profile-card">
+                <div class="user-avatar-large">👨‍🌾</div>
+                <h3 id="dashUserName">--</h3>
+                <p id="dashUserMobile">--</p>
+                <span class="user-badge">🌾 Farmer</span>
+            </div>
+            <nav class="dash-nav">
+                <a href="#overview" class="dash-nav-link active">📊 Overview</a>
+                <a href="#calculations" class="dash-nav-link">🧪 My Calculations</a>
+                <a href="#saved" class="dash-nav-link">⭐ Saved Schemes</a>
+                <a href="#profile" class="dash-nav-link">👤 Profile</a>
+            </nav>
+            <button class="btn-logout-sidebar" id="dashLogout">🚪 Logout</button>
+        </aside>
+
+        <main class="dashboard-main">
+            <h2 style="margin-bottom:24px;">📊 Dashboard Overview</h2>
+            <div class="dash-stats-grid">
+                <div class="dash-stat-card">
+                    <span class="dash-stat-icon">🧪</span>
+                    <span class="dash-stat-value">0</span>
+                    <span class="dash-stat-label">Calculations Done</span>
+                </div>
+                <div class="dash-stat-card">
+                    <span class="dash-stat-icon">🌾</span>
+                    <span class="dash-stat-value">0</span>
+                    <span class="dash-stat-label">Crops Analyzed</span>
+                </div>
+                <div class="dash-stat-card">
+                    <span class="dash-stat-icon">⭐</span>
+                    <span class="dash-stat-value">0</span>
+                    <span class="dash-stat-label">Saved Schemes</span>
+                </div>
+            </div>
+            <div class="dash-quick-actions">
+                <h3>Quick Actions</h3>
+                <div class="quick-actions-grid">
+                    <a href="fertilizer.html" class="quick-action-card">🧪 New Calculation</a>
+                    <a href="crop-advisor.html" class="quick-action-card">🤖 Get Crop Advice</a>
+                    <a href="weather.html" class="quick-action-card">🌤️ Check Weather</a>
+                    <a href="schemes.html" class="quick-action-card">🏛️ Browse Schemes</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase-client.js"></script>
+    <script src="assets/js/translations.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+
+</html>

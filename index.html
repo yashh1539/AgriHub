@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="AgriHub — India's farmer-first digital platform. Access fertilizer guidance, government schemes, live weather, and AI crop recommendations in your language.">
+  <meta property="og:title" content="AgriHub — Empowering Farmers with Digital Innovation">
+  <meta property="og:description"
+    content="Access fertilizer guidance, government schemes, live weather, and AI crop recommendations — all in one place.">
+  <meta property="og:image"
+    content="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1200&q=80">
+  <meta name="theme-color" content="#10B981">
+  <title>AgriHub — Empowering Farmers with Digital Innovation</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+
+<body>
+  <!-- Page Progress Bar -->
+  <div class="page-progress" id="pageProgress"></div>
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="brand-icon">🌾</span>
+        <span class="brand-text">Agri<span class="brand-accent">Hub</span></span>
+      </div>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" data-i18n="nav_home">Home</a>
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#features" data-i18n="nav_services">Services</a>
+        <a href="#team" data-i18n="nav_team">Team</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="languageSelector" class="lang-select" aria-label="Select Language">
+          <option value="en">🌐 English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="mr">मराठी</option>
+        </select>
+        <div id="authButtons">
+          <button class="btn-nav-outline" id="openLogin" data-i18n="nav_login">Login</button>
+          <button class="btn-nav-primary" id="openRegister" data-i18n="nav_register">Register</button>
+        </div>
+        <div id="userMenu" class="user-menu hidden">
+          <span class="user-greeting" id="userGreeting">👋 Hello, Farmer</span>
+          <a href="/dashboard.html" class="btn-nav-outline">Dashboard</a>
+          <button class="btn-nav-outline" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- ══════════ HERO SECTION ══════════ -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1920&q=80"
+        alt="Indian farmers in green fields" class="hero-img" loading="eager">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content animate-fade-up">
+      <div class="hero-badge" data-i18n="hero_badge">
+        <span class="badge-dot"></span> Digital Agriculture Platform
+      </div>
+      <h1 class="hero-title" data-i18n="hero_title">
+        Empowering Farmers<br>
+        <span class="title-accent">with Digital Innovation</span>
+      </h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">
+        Access fertilizer guidance, government schemes, live weather,
+        and AI crop recommendations — all in one place, in your language.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#features" class="btn-primary btn-large" data-i18n="hero_cta_primary">🚀 Explore Platform</a>
+        <a href="#about" class="btn-secondary-outline btn-large" data-i18n="hero_cta_secondary">Learn More ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" data-count="15">15+</span>
+          <span class="stat-label" data-i18n="stat_schemes">Govt. Schemes</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="20">20+</span>
+          <span class="stat-label" data-i18n="stat_crops">Crop Types</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="3">3</span>
+          <span class="stat-label" data-i18n="stat_languages">Languages</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">Free</span>
+          <span class="stat-label" data-i18n="stat_free">Always Free</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ ABOUT SECTION ══════════ -->
+  <section class="about-section section-padding" id="about">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-tag" data-i18n="about_tag">Why AgriHub?</span>
+        <h2 data-i18n="about_heading">Built for India's 146 Million Farmers</h2>
+        <p class="section-desc" data-i18n="about_desc">We identified 5 critical pain points and built targeted
+          solutions.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card about-card--problem animate-on-scroll">
+          <div class="about-card-icon">⚠️</div>
+          <h3 data-i18n="about_problem_title">The Problem</h3>
+          <ul>
+            <li data-i18n="about_p1">Information asymmetry in agriculture</li>
+            <li data-i18n="about_p2">Incorrect fertilizer usage wastes money</li>
+            <li data-i18n="about_p3">Most farmers miss eligible govt schemes</li>
+            <li data-i18n="about_p4">Weather unpredictability causes crop loss</li>
+            <li data-i18n="about_p5">Difficulty choosing profitable crops</li>
+          </ul>
+        </div>
+        <div class="about-card about-card--objective animate-on-scroll">
+          <div class="about-card-icon">🎯</div>
+          <h3 data-i18n="about_obj_title">Our Objective</h3>
+          <ul>
+            <li data-i18n="about_o1">One-stop platform for agricultural info</li>
+            <li data-i18n="about_o2">Scientific, data-driven recommendations</li>
+            <li data-i18n="about_o3">Easy access to 15+ government programs</li>
+            <li data-i18n="about_o4">Real-time weather for smart planning</li>
+            <li data-i18n="about_o5">AI-powered crop profit optimization</li>
+          </ul>
+        </div>
+        <div class="about-card about-card--impact animate-on-scroll">
+          <div class="about-card-icon">🌟</div>
+          <h3 data-i18n="about_impact_title">The Impact</h3>
+          <ul>
+            <li data-i18n="about_i1">₹5,000 avg. savings per farmer/season</li>
+            <li data-i18n="about_i2">30% reduction in fertilizer waste</li>
+            <li data-i18n="about_i3">Direct access to ₹6,000 PM-Kisan benefit</li>
+            <li data-i18n="about_i4">Avoid weather-related crop loss</li>
+            <li data-i18n="about_i5">40% higher profit with right crop choice</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SERVICES SECTION ══════════ -->
+  <section class="services-section section-padding" id="features">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-tag" data-i18n="services_tag">Our Services</span>
+        <h2 data-i18n="services_heading">Everything You Need to Farm Smarter</h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card animate-on-scroll">
+          <div class="service-card-image">
+            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=80"
+              alt="Farmer using fertilizer in field" loading="lazy">
+            <div class="service-card-badge" style="background:#10B981">🌱</div>
+          </div>
+          <div class="service-card-body">
+            <h3 data-i18n="service1_title">Fertilizer Information</h3>
+            <p data-i18n="service1_desc">Get precise NPK dosage recommendations for 20+ crops. Enter your land size and
+              crop type — we calculate the exact quantities.</p>
+            <div class="service-tags"><span class="tag">NPK Guide</span><span class="tag">Micronutrients</span><span
+                class="tag">Organic Manure</span></div>
+            <a href="fertilizer.html" class="btn-service-cta" data-i18n="service1_cta">🌿 Crop Guide →</a>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll">
+          <div class="service-card-image">
+            <img src="https://images.unsplash.com/photo-1569163139599-0f4517e36f51?auto=format&fit=crop&w=800&q=80"
+              alt="Government building and documents" loading="lazy">
+            <div class="service-card-badge" style="background:#3B82F6">🏛️</div>
+          </div>
+          <div class="service-card-body">
+            <h3 data-i18n="service2_title">Government Schemes</h3>
+            <p data-i18n="service2_desc">Discover 15+ central government schemes. PM-Kisan, Fasal Bima, PM-KUSUM, e-NAM
+              and more — with direct links to apply.</p>
+            <div class="service-tags"><span class="tag">PM-Kisan</span><span class="tag">Fasal Bima</span><span
+                class="tag">PM-KUSUM</span></div>
+            <a href="schemes.html" class="btn-service-cta" data-i18n="service2_cta">🏛️ Central Schemes →</a>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll">
+          <div class="service-card-image">
+            <img src="https://images.unsplash.com/photo-1504608524841-42f6d30ae2e1?auto=format&fit=crop&w=800&q=80"
+              alt="Weather clouds and sky over farmland" loading="lazy">
+            <div class="service-card-badge" style="background:#F59E0B">🌤️</div>
+          </div>
+          <div class="service-card-body">
+            <h3 data-i18n="service3_title">Live Weather Forecast</h3>
+            <p data-i18n="service3_desc">Real-time weather using your GPS location. Temperature, humidity, wind speed —
+              all you need to make smart farming decisions today.</p>
+            <div class="service-tags"><span class="tag">GPS Detection</span><span class="tag">Real-time</span><span
+                class="tag">Alerts</span></div>
+            <a href="weather.html" class="btn-service-cta" data-i18n="service3_cta">🌤️ Live Alerts →</a>
+          </div>
+        </div>
+        <div class="service-card animate-on-scroll">
+          <div class="service-card-image">
+            <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80"
+              alt="Diverse crops and harvest" loading="lazy">
+            <div class="service-card-badge" style="background:#8B5CF6">🤖</div>
+          </div>
+          <div class="service-card-body">
+            <h3 data-i18n="service4_title">AI Crop Advisor</h3>
+            <p data-i18n="service4_desc">Tell us your season, soil type, and investment capacity. Our intelligent engine
+              recommends the most profitable crop for you.</p>
+            <div class="service-tags"><span class="tag">Season-based</span><span class="tag">Soil Analysis</span><span
+                class="tag">ROI Optimized</span></div>
+            <a href="crop-advisor.html" class="btn-service-cta" data-i18n="service4_cta">🤖 Profit Maximizer →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ TEAM SECTION ══════════ -->
+  <section class="team-section section-padding" id="team">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-tag">Our Team</span>
+        <h2>The Minds Behind AgriHub</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card animate-on-scroll">
+          <div class="team-avatar-wrapper">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80"
+              alt="Arjun Sharma" class="team-avatar">
+            <div class="team-avatar-ring"></div>
+          </div>
+          <h3 class="team-name">Arjun Sharma</h3>
+          <p class="team-role">Lead Developer & Full-Stack Engineer</p>
+          <div class="team-socials"><a href="#" aria-label="LinkedIn">💼</a><a href="#" aria-label="GitHub">🐙</a></div>
+        </div>
+        <div class="team-card animate-on-scroll">
+          <div class="team-avatar-wrapper">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80"
+              alt="Priya Patel" class="team-avatar">
+            <div class="team-avatar-ring"></div>
+          </div>
+          <h3 class="team-name">Priya Patel</h3>
+          <p class="team-role">UI/UX Designer & Frontend Developer</p>
+          <div class="team-socials"><a href="#" aria-label="LinkedIn">💼</a><a href="#" aria-label="GitHub">🐙</a></div>
+        </div>
+        <div class="team-card animate-on-scroll">
+          <div class="team-avatar-wrapper">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80"
+              alt="Rahul Singh" class="team-avatar">
+            <div class="team-avatar-ring"></div>
+          </div>
+          <h3 class="team-name">Rahul Singh</h3>
+          <p class="team-role">Backend Developer & Database Architect</p>
+          <div class="team-socials"><a href="#" aria-label="LinkedIn">💼</a><a href="#" aria-label="GitHub">🐙</a></div>
+        </div>
+        <div class="team-card animate-on-scroll">
+          <div class="team-avatar-wrapper">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=300&q=80"
+              alt="Sneha Desai" class="team-avatar">
+            <div class="team-avatar-ring"></div>
+          </div>
+          <h3 class="team-name">Sneha Desai</h3>
+          <p class="team-role">Agricultural Expert & Content Strategist</p>
+          <div class="team-socials"><a href="#" aria-label="LinkedIn">💼</a><a href="#" aria-label="GitHub">🐙</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-logo">🌾 AgriHub</div>
+          <p>Empowering India's farmers with digital innovation. Free, multilingual, and built for the fields.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Twitter">🐦</a>
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="WhatsApp">💬</a>
+            <a href="#" aria-label="Instagram">📸</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="fertilizer.html">Fertilizer Guide</a></li>
+            <li><a href="schemes.html">Govt. Schemes</a></li>
+            <li><a href="weather.html">Weather</a></li>
+            <li><a href="crop-advisor.html">Crop Advisor</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact Us</h4>
+          <p>📧 support@agrihub.in</p>
+          <p>📞 1800-XXX-XXXX (Toll Free)</p>
+          <p>🕐 Mon–Sat, 9 AM – 6 PM</p>
+          <div class="footer-languages">
+            <span>Available in:</span>
+            <span class="lang-badge">ENG</span>
+            <span class="lang-badge">हिन्दी</span>
+            <span class="lang-badge">मराठी</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 AgriHub. Made with 💚 for Indian Farmers.</p>
+        <div class="footer-links-inline">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════ LOGIN MODAL ══════════ -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeLogin" aria-label="Close">✕</button>
+      <div class="modal-header">
+        <span class="modal-icon">🌾</span>
+        <h2 data-i18n="login_title">Welcome Back</h2>
+        <p data-i18n="login_subtitle">Log in to your AgriHub account</p>
+      </div>
+      <form class="modal-form" id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginMobile" data-i18n="login_mobile">Mobile Number</label>
+          <div class="input-wrapper">
+            <span class="input-prefix">+91</span>
+            <input type="tel" id="loginMobile" name="mobile" placeholder="Enter 10-digit mobile number" maxlength="10"
+              autocomplete="tel" required>
+          </div>
+          <span class="field-error" id="loginMobileError"></span>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword" data-i18n="login_password">Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="loginPassword" name="password" placeholder="Enter your password"
+              autocomplete="current-password" required>
+            <button type="button" class="toggle-password" aria-label="Toggle password visibility">👁️</button>
+          </div>
+          <span class="field-error" id="loginPasswordError"></span>
+        </div>
+        <div id="loginAlert" class="form-alert hidden"></div>
+        <button type="submit" class="btn-form-submit" id="loginSubmit">
+          <span class="btn-text" data-i18n="login_btn">Login</span>
+          <span class="btn-spinner hidden">⟳</span>
+        </button>
+      </form>
+      <p class="modal-switch">Don't have an account? <button type="button" class="link-btn" id="switchToRegister"
+          data-i18n="switch_register">Register here</button></p>
+    </div>
+  </div>
+
+  <!-- ══════════ REGISTER MODAL ══════════ -->
+  <div class="modal-overlay" id="registerModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeRegister" aria-label="Close">✕</button>
+      <div class="modal-header">
+        <span class="modal-icon">🌱</span>
+        <h2 data-i18n="register_title">Join AgriHub</h2>
+        <p data-i18n="register_subtitle">Create your free farmer account</p>
+      </div>
+      <form class="modal-form" id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="registerName">Full Name</label>
+          <input type="text" id="registerName" name="name" placeholder="Enter your full name" minlength="3"
+            autocomplete="name" required>
+          <span class="field-error" id="registerNameError"></span>
+        </div>
+        <div class="form-group">
+          <label for="registerMobile">Mobile Number</label>
+          <div class="input-wrapper">
+            <span class="input-prefix">+91</span>
+            <input type="tel" id="registerMobile" name="mobile" placeholder="Enter 10-digit mobile number"
+              maxlength="10" autocomplete="tel" required>
+          </div>
+          <span class="field-error" id="registerMobileError"></span>
+        </div>
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="registerPassword" name="password" placeholder="Minimum 6 characters"
+              minlength="6" autocomplete="new-password" required>
+            <button type="button" class="toggle-password" aria-label="Toggle password visibility">👁️</button>
+          </div>
+          <span class="field-error" id="registerPasswordError"></span>
+        </div>
+        <div class="form-group">
+          <label for="registerConfirmPassword">Confirm Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="registerConfirmPassword" name="confirmPassword"
+              placeholder="Re-enter your password" autocomplete="new-password" required>
+          </div>
+          <span class="field-error" id="registerConfirmPasswordError"></span>
+        </div>
+        <div class="form-terms">
+          <input type="checkbox" id="registerTerms" required>
+          <label for="registerTerms">I agree to the <a href="#" class="link-btn">Terms of Service</a> and <a href="#"
+              class="link-btn">Privacy Policy</a></label>
+        </div>
+        <div id="registerAlert" class="form-alert hidden"></div>
+        <button type="submit" class="btn-form-submit" id="registerSubmit">
+          <span class="btn-text" data-i18n="register_btn">Create Account</span>
+          <span class="btn-spinner hidden">⟳</span>
+        </button>
+      </form>
+      <p class="modal-switch">Already have an account? <button type="button" class="link-btn" id="switchToLogin">Login
+          here</button></p>
+    </div>
+  </div>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" id="scrollToTop" aria-label="Scroll to top">↑</button>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/translations.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+
+</html>
