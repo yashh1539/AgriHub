@@ -63,7 +63,7 @@
     <div class="container" style="padding-bottom:64px;">
         <div class="advisor-card animate-fade-up">
             <div class="advisor-header">
-                <span class="advisor-icon">🤖</span>
+                <span class="advisor-icon"></span>
                 <h2>AI Crop Advisor</h2>
                 <p>Tell us about your farm and we'll recommend the most profitable crop</p>
             </div>
@@ -76,52 +76,52 @@
             </div>
             <form id="advisorForm">
                 <div class="form-group">
-                    <label>🌦️ Select Season</label>
+                    <label> Select Season</label>
                     <div class="option-cards" id="seasonOptions">
-                        <div class="option-card" data-value="kharif"><span class="option-icon">☀️</span><span
+                        <div class="option-card" data-value="kharif"><span class="option-icon"></span><span
                                 class="option-label">Kharif</span><span class="option-desc">Jun – Oct (Monsoon)</span>
                         </div>
-                        <div class="option-card" data-value="rabi"><span class="option-icon">❄️</span><span
+                        <div class="option-card" data-value="rabi"><span class="option-icon"></span><span
                                 class="option-label">Rabi</span><span class="option-desc">Nov – Apr (Winter)</span>
                         </div>
-                        <div class="option-card" data-value="zaid"><span class="option-icon">🌸</span><span
+                        <div class="option-card" data-value="zaid"><span class="option-icon"></span><span
                                 class="option-label">Zaid</span><span class="option-desc">Mar – Jun (Summer)</span>
                         </div>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>🏔️ Soil Type</label>
+                    <label> Soil Type</label>
                     <div class="option-cards" id="soilOptions">
-                        <div class="option-card" data-value="black"><span class="option-icon">⚫</span><span
+                        <div class="option-card" data-value="black"><span class="option-icon"></span><span
                                 class="option-label">Black Soil</span><span class="option-desc">High water
                                 retention</span></div>
-                        <div class="option-card" data-value="red"><span class="option-icon">🔴</span><span
+                        <div class="option-card" data-value="red"><span class="option-icon"></span><span
                                 class="option-label">Red Soil</span><span class="option-desc">Good drainage</span></div>
-                        <div class="option-card" data-value="alluvial"><span class="option-icon">🟤</span><span
+                        <div class="option-card" data-value="alluvial"><span class="option-icon"></span><span
                                 class="option-label">Alluvial Soil</span><span class="option-desc">Most fertile</span>
                         </div>
-                        <div class="option-card" data-value="sandy"><span class="option-icon">🟡</span><span
+                        <div class="option-card" data-value="sandy"><span class="option-icon"></span><span
                                 class="option-label">Sandy Soil</span><span class="option-desc">Fast drainage</span>
                         </div>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>💰 Investment Capacity (per acre)</label>
+                    <label> Investment Capacity (per acre)</label>
                     <div class="option-cards" id="investmentOptions">
-                        <div class="option-card" data-value="low"><span class="option-icon">💵</span><span
+                        <div class="option-card" data-value="low"><span class="option-icon"></span><span
                                 class="option-label">Low</span><span class="option-desc">Under ₹5,000</span></div>
-                        <div class="option-card" data-value="medium"><span class="option-icon">💰</span><span
+                        <div class="option-card" data-value="medium"><span class="option-icon"></span><span
                                 class="option-label">Medium</span><span class="option-desc">₹5,000 – ₹15,000</span>
                         </div>
-                        <div class="option-card" data-value="high"><span class="option-icon">💎</span><span
+                        <div class="option-card" data-value="high"><span class="option-icon"></span><span
                                 class="option-label">High</span><span class="option-desc">Above ₹15,000</span></div>
                     </div>
                 </div>
-                <button type="submit" class="btn-primary btn-full btn-large" id="advisorSubmit" disabled>🔍 Find Best
+                <button type="submit" class="btn-primary btn-full btn-large" id="advisorSubmit" disabled> Find Best
                     Crop</button>
             </form>
             <div id="advisorResult" class="advisor-result hidden">
-                <div class="result-banner"><span class="result-check">✅</span>
+                <div class="result-banner"><span class="result-check"></span>
                     <h3>Best Crop Recommendation</h3>
                 </div>
                 <div class="recommended-crop">
@@ -130,10 +130,10 @@
                     <span class="crop-profitability" id="recProfitability">--</span>
                 </div>
                 <div class="crop-details-grid">
-                    <div class="crop-detail">📅 <strong>Duration:</strong> <span id="recDuration">--</span></div>
-                    <div class="crop-detail">💧 <strong>Water Need:</strong> <span id="recWater">--</span></div>
-                    <div class="crop-detail">💰 <strong>Est. Profit:</strong> <span id="recProfit">--</span></div>
-                    <div class="crop-detail">📈 <strong>Market Demand:</strong> <span id="recDemand">--</span></div>
+                    <div class="crop-detail"> <strong>Duration:</strong> <span id="recDuration">--</span></div>
+                    <div class="crop-detail"> <strong>Water Need:</strong> <span id="recWater">--</span></div>
+                    <div class="crop-detail"> <strong>Est. Profit:</strong> <span id="recProfit">--</span></div>
+                    <div class="crop-detail"> <strong>Market Demand:</strong> <span id="recDemand">--</span></div>
                 </div>
                 <div class="crop-reasoning">
                     <h4>Why this crop?</h4>
@@ -143,7 +143,7 @@
                     <h4>Alternative Options:</h4>
                     <div id="altCrops" class="alt-crops-list"></div>
                 </div>
-                <button class="btn-outline btn-full" id="resetAdvisor">🔄 Try Different Inputs</button>
+                <button class="btn-outline btn-full" id="resetAdvisor"> Try Different Inputs</button>
             </div>
         </div>
         <div class="text-center"><a href="index.html" class="btn-back">← Back to Home</a></div>

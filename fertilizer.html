@@ -80,7 +80,7 @@
     <div class="container" style="padding-bottom: 64px;">
         <div class="calculator-card animate-fade-up">
             <div class="calc-header">
-                <span class="calc-icon">🧪</span>
+                <span class="calc-icon"></span>
                 <h2>Get Your Fertilizer Recommendation</h2>
                 <p>Enter your land details to get precise NPK dosages</p>
             </div>
@@ -128,34 +128,34 @@
                     </select>
                 </div>
                 <button type="submit" class="btn-primary btn-full">
-                    <span id="calcBtnText">🔬 Calculate Dosage</span>
+                    <span id="calcBtnText"> Calculate Dosage</span>
                 </button>
             </form>
 
             <div id="fertilizerResults" class="results-section hidden">
                 <div class="results-header">
-                    <h3>📊 Fertilizer Recommendation</h3>
+                    <h3> Fertilizer Recommendation</h3>
                     <p id="resultsSubtitle">For <strong id="resultsLand"></strong> acres of <strong
                             id="resultsCrop"></strong></p>
                 </div>
                 <div class="result-category">
-                    <h4>🌿 Primary Fertilizers (NPK)</h4>
+                    <h4> Primary Fertilizers (NPK)</h4>
                     <div class="result-items-grid">
-                        <div class="result-item"><span class="result-icon">🟡</span><span class="result-label">Urea
+                        <div class="result-item"><span class="result-icon"></span><span class="result-label">Urea
                                 (N)</span><span class="result-value" id="res-urea">-- kg</span></div>
-                        <div class="result-item"><span class="result-icon">🔵</span><span class="result-label">DAP
+                        <div class="result-item"><span class="result-icon"></span><span class="result-label">DAP
                                 (P)</span><span class="result-value" id="res-dap">-- kg</span></div>
-                        <div class="result-item"><span class="result-icon">🔴</span><span class="result-label">MOP
+                        <div class="result-item"><span class="result-icon"></span><span class="result-label">MOP
                                 (K)</span><span class="result-value" id="res-mop">-- kg</span></div>
                     </div>
                 </div>
                 <div class="result-category">
-                    <h4>🔄 Alternative (SSP)</h4>
+                    <h4> Alternative (SSP)</h4>
                     <div class="result-item"><span class="result-label">SSP (P alternative)</span><span
                             class="result-value" id="res-ssp">-- kg</span></div>
                 </div>
                 <div class="result-category">
-                    <h4>⚗️ Micronutrients</h4>
+                    <h4> Micronutrients</h4>
                     <div class="result-items-grid">
                         <div class="result-item"><span class="result-label">Zinc Sulphate</span><span
                                 class="result-value" id="res-zinc">-- kg</span></div>
@@ -166,15 +166,15 @@
                     </div>
                 </div>
                 <div class="result-category">
-                    <h4>🍂 Organic Manure</h4>
+                    <h4>Organic Manure</h4>
                     <div class="result-item"><span class="result-label">FYM / Compost</span><span class="result-value"
                             id="res-organic">-- tonnes</span></div>
                 </div>
-                <div class="result-note">ℹ️ These are general recommendations. For precise dosage, get your <strong>Soil
+                <div class="result-note"> These are general recommendations. For precise dosage, get your <strong>Soil
                         Health Card</strong> tested at your nearest Krishi Kendra.</div>
                 <div class="result-actions">
-                    <button class="btn-primary" onclick="window.print()">🖨️ Print Report</button>
-                    <button class="btn-outline" id="resetCalculator">🔄 New Calculation</button>
+                    <button class="btn-primary" onclick="window.print()"> Print Report</button>
+                    <button class="btn-outline" id="resetCalculator"> New Calculation</button>
                 </div>
             </div>
         </div>

@@ -63,12 +63,12 @@
     <div class="container" style="padding-bottom:64px;">
         <div class="weather-widget animate-fade-up">
             <div id="weatherInitial" class="weather-initial">
-                <div class="weather-init-icon">🌍</div>
+                <div class="weather-init-icon"></div>
                 <h2>Get Real-Time Weather</h2>
                 <p>Allow location access to see weather conditions at your farm location.</p>
                 <button class="btn-primary btn-large" id="detectLocation"><span id="detectBtnText">📍 Detect My
                         Location</span></button>
-                <p class="weather-privacy-note">🔒 Your location is used only for weather lookup and not stored.</p>
+                <p class="weather-privacy-note"> Your location is used only for weather lookup and not stored.</p>
             </div>
             <div id="weatherLoading" class="weather-loading hidden">
                 <div class="spinner spinner--large"></div>
@@ -77,11 +77,11 @@
             <div id="weatherDisplay" class="weather-display hidden">
                 <div class="weather-header">
                     <div class="weather-location">
-                        <span class="location-icon">📍</span>
+                        <span class="location-icon"></span>
                         <h2 id="weatherCity">--</h2>
                         <span id="weatherCountry" class="weather-country"></span>
                     </div>
-                    <button class="btn-refresh" id="refreshWeather" title="Refresh">🔄</button>
+                    <button class="btn-refresh" id="refreshWeather" title="Refresh"></button>
                 </div>
                 <div class="weather-main">
                     <div class="weather-icon-large" id="weatherIconLarge">--</div>
@@ -92,13 +92,13 @@
                     <p class="weather-feels-like">Feels like: <span id="weatherFeelsLike">--</span>°C</p>
                 </div>
                 <div class="weather-stats-grid">
-                    <div class="weather-stat"><span class="stat-icon">💧</span><span class="stat-val"
+                    <div class="weather-stat"><span class="stat-icon"></span><span class="stat-val"
                             id="weatherHumidity">--</span><span class="stat-lbl">Humidity</span></div>
-                    <div class="weather-stat"><span class="stat-icon">💨</span><span class="stat-val"
+                    <div class="weather-stat"><span class="stat-icon"></span><span class="stat-val"
                             id="weatherWind">--</span><span class="stat-lbl">Wind km/h</span></div>
-                    <div class="weather-stat"><span class="stat-icon">👁️</span><span class="stat-val"
+                    <div class="weather-stat"><span class="stat-icon"></span><span class="stat-val"
                             id="weatherVisibility">--</span><span class="stat-lbl">Visibility km</span></div>
-                    <div class="weather-stat"><span class="stat-icon">📊</span><span class="stat-val"
+                    <div class="weather-stat"><span class="stat-icon"></span><span class="stat-val"
                             id="weatherPressure">--</span><span class="stat-lbl">Pressure hPa</span></div>
                 </div>
                 <div class="weather-advice" id="weatherAdvice">
@@ -108,7 +108,7 @@
                 <div class="weather-updated">Last updated: <span id="weatherTime">--</span></div>
             </div>
             <div id="weatherError" class="weather-error hidden">
-                <span class="error-icon">⚠️</span>
+                <span class="error-icon"></span>
                 <h3>Unable to get weather data</h3>
                 <p id="weatherErrorMsg">Location access denied or network unavailable.</p>
                 <button class="btn-primary" id="retryWeather">Try Again</button>
