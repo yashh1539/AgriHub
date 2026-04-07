@@ -697,7 +697,10 @@ input:disabled, select:disabled {
 .scheme-meta-item { font-size: 0.82rem; }
 .meta-label { color: var(--color-text-secondary); }
 .meta-value { font-weight: 600; color: var(--color-text-primary); }
-.scheme-card-footer { padding: 16px 20px; border-top: 1px solid var(--color-border); }
+.scheme-card-footer {
+  padding: 16px 20px; border-top: 1px solid var(--color-border);
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
 .btn-apply-now {
   display: inline-flex; align-items: center; gap: 4px;
   color: var(--color-primary); font-weight: 600; font-size: 0.9rem;
@@ -705,6 +708,23 @@ input:disabled, select:disabled {
   transition: gap 0.3s;
 }
 .btn-apply-now:hover { gap: 8px; color: var(--color-primary-dark); }
+
+/* Save Scheme Button */
+.btn-save-scheme {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: transparent; border: 1.5px solid var(--color-primary);
+  color: var(--color-primary); border-radius: 8px;
+  padding: 6px 14px; font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; white-space: nowrap;
+  font-family: var(--font-body);
+}
+.btn-save-scheme:hover:not(:disabled) {
+  background: var(--color-primary); color: #fff;
+}
+.btn-save-scheme.saved,
+.btn-save-scheme:disabled {
+  border-color: #a7f3d0; color: #059669; cursor: default;
+}
 
 /* ── Weather Widget ── */
 .weather-widget {
