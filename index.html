@@ -18,10 +18,36 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&family=Inter:wght@400;500&family=Poppins:wght@500;600;700&display=swap"
     rel="stylesheet">
+  <!-- ===== [ICONS-CDN] Lucide Icons ===== -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/animations.css">
+
+  <!-- ===== [ICONS-STYLES-START] Safe additive icon + typography classes ===== -->
+  <style>
+    /* Lucide icon utility — additive only, no layout impact */
+    .ah-icon {
+      width: 16px;
+      height: 16px;
+      margin-right: 5px;
+      vertical-align: middle;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .ah-icon-lg { width: 28px; height: 28px; }
+    .ah-green  { color: #16a34a; }
+    .ah-blue   { color: #3b82f6; }
+    .ah-purple { color: #7c3aed; }
+    .ah-yellow { color: #ca8a04; }
+    .ah-gray   { color: #6b7280; }
+    .ah-orange { color: #ea580c; }
+
+    /* Typography upgrade — body stays on DM Sans (existing), headings get Poppins boost */
+    h1, h2, h3, h4 { font-family: 'Poppins', 'DM Sans', sans-serif; }
+  </style>
+  <!-- ===== [ICONS-STYLES-END] ===== -->
 
   <!-- ===== [OTP-STYLES-START] ===== -->
   <style>
@@ -315,10 +341,10 @@
         <span class="brand-text">Agri<span class="brand-accent">Hub</span></span>
       </div>
       <nav class="nav-links" id="navLinks">
-        <a href="#home" data-i18n="nav_home">Home</a>
-        <a href="#about" data-i18n="nav_about">About</a>
-        <a href="#features" data-i18n="nav_services">Services</a>
-        <a href="#team" data-i18n="nav_team">Team</a>
+        <a href="#home" data-i18n="nav_home"><i data-lucide="home" class="ah-icon ah-green"></i>Home</a>
+        <a href="#about" data-i18n="nav_about"><i data-lucide="info" class="ah-icon ah-blue"></i>About</a>
+        <a href="#features" data-i18n="nav_services"><i data-lucide="layout-grid" class="ah-icon ah-purple"></i>Services</a>
+        <a href="#team" data-i18n="nav_team"><i data-lucide="users" class="ah-icon ah-gray"></i>Team</a>
       </nav>
       <div class="nav-actions">
         <select id="languageSelector" class="lang-select" aria-label="Select Language">
@@ -363,8 +389,8 @@
         and AI crop recommendations — all in one place, in your language.
       </p>
       <div class="hero-cta-group">
-        <a href="#features" class="btn-primary btn-large" data-i18n="hero_cta_primary"> Explore Platform</a>
-        <a href="#about" class="btn-secondary-outline btn-large" data-i18n="hero_cta_secondary">Learn More ↓</a>
+        <a href="#features" class="btn-primary btn-large" data-i18n="hero_cta_primary"><i data-lucide="rocket" class="ah-icon"></i> Explore Platform</a>
+        <a href="#about" class="btn-secondary-outline btn-large" data-i18n="hero_cta_secondary"><i data-lucide="chevron-down" class="ah-icon"></i>Learn More</a>
       </div>
       <div class="hero-stats">
         <div class="stat-item">
@@ -405,7 +431,7 @@
       <div class="about-grid">
         <div class="about-card about-card--problem animate-on-scroll">
           <div class="about-card-icon"></div>
-          <h3 data-i18n="about_problem_title">The Problem</h3>
+          <h3 data-i18n="about_problem_title"><i data-lucide="triangle-alert" class="ah-icon ah-orange"></i>The Problem</h3>
           <ul>
             <li data-i18n="about_p1">Information asymmetry in agriculture</li>
             <li data-i18n="about_p2">Incorrect fertilizer usage wastes money</li>
@@ -416,7 +442,7 @@
         </div>
         <div class="about-card about-card--objective animate-on-scroll">
           <div class="about-card-icon"></div>
-          <h3 data-i18n="about_obj_title">Our Objective</h3>
+          <h3 data-i18n="about_obj_title"><i data-lucide="target" class="ah-icon ah-blue"></i>Our Objective</h3>
           <ul>
             <li data-i18n="about_o1">One-stop platform for agricultural info</li>
             <li data-i18n="about_o2">Scientific, data-driven recommendations</li>
@@ -427,7 +453,7 @@
         </div>
         <div class="about-card about-card--impact animate-on-scroll">
           <div class="about-card-icon"></div>
-          <h3 data-i18n="about_impact_title">The Impact</h3>
+          <h3 data-i18n="about_impact_title"><i data-lucide="trending-up" class="ah-icon ah-green"></i>The Impact</h3>
           <ul>
             <li data-i18n="about_i1">₹5,000 avg. savings per farmer/season</li>
             <li data-i18n="about_i2">30% reduction in fertilizer waste</li>
@@ -455,12 +481,12 @@
             <div class="service-card-badge" style="background:#10B981"></div>
           </div>
           <div class="service-card-body">
-            <h3 data-i18n="service1_title">Fertilizer Information</h3>
+            <h3 data-i18n="service1_title"><i data-lucide="leaf" class="ah-icon ah-green"></i>Fertilizer Information</h3>
             <p data-i18n="service1_desc">Get precise NPK dosage recommendations for 20+ crops. Enter your land size and
               crop type — we calculate the exact quantities.</p>
             <div class="service-tags"><span class="tag">NPK Guide</span><span class="tag">Micronutrients</span><span
                 class="tag">Organic Manure</span></div>
-            <a href="fertilizer.html" class="btn-service-cta" data-i18n="service1_cta"> Crop Guide →</a>
+            <a href="fertilizer.html" class="btn-service-cta" data-i18n="service1_cta"><i data-lucide="leaf" class="ah-icon"></i> Crop Guide →</a>
           </div>
         </div>
         <div class="service-card animate-on-scroll">
@@ -470,12 +496,12 @@
             <div class="service-card-badge" style="background:#3B82F6"></div>
           </div>
           <div class="service-card-body">
-            <h3 data-i18n="service2_title">Government Schemes</h3>
+            <h3 data-i18n="service2_title"><i data-lucide="file-text" class="ah-icon ah-yellow"></i>Government Schemes</h3>
             <p data-i18n="service2_desc">Discover 15+ central government schemes. PM-Kisan, Fasal Bima, PM-KUSUM, e-NAM
               and more — with direct links to apply.</p>
             <div class="service-tags"><span class="tag">PM-Kisan</span><span class="tag">Fasal Bima</span><span
                 class="tag">PM-KUSUM</span></div>
-            <a href="schemes.html" class="btn-service-cta" data-i18n="service2_cta"> Central Schemes →</a>
+            <a href="schemes.html" class="btn-service-cta" data-i18n="service2_cta"><i data-lucide="file-text" class="ah-icon"></i> Central Schemes →</a>
           </div>
         </div>
         <div class="service-card animate-on-scroll">
@@ -485,12 +511,12 @@
             <div class="service-card-badge" style="background:#F59E0B"></div>
           </div>
           <div class="service-card-body">
-            <h3 data-i18n="service3_title">Live Weather Forecast</h3>
+            <h3 data-i18n="service3_title"><i data-lucide="cloud-sun" class="ah-icon ah-blue"></i>Live Weather Forecast</h3>
             <p data-i18n="service3_desc">Real-time weather using your GPS location. Temperature, humidity, wind speed —
               all you need to make smart farming decisions today.</p>
             <div class="service-tags"><span class="tag">GPS Detection</span><span class="tag">Real-time</span><span
                 class="tag">Alerts</span></div>
-            <a href="weather.html" class="btn-service-cta" data-i18n="service3_cta"> Live Alerts →</a>
+            <a href="weather.html" class="btn-service-cta" data-i18n="service3_cta"><i data-lucide="cloud-sun" class="ah-icon"></i> Live Alerts →</a>
           </div>
         </div>
         <div class="service-card animate-on-scroll">
@@ -500,12 +526,12 @@
             <div class="service-card-badge" style="background:#8B5CF6"></div>
           </div>
           <div class="service-card-body">
-            <h3 data-i18n="service4_title">AI Crop Advisor</h3>
+            <h3 data-i18n="service4_title"><i data-lucide="brain" class="ah-icon ah-purple"></i>AI Crop Advisor</h3>
             <p data-i18n="service4_desc">Tell us your season, soil type, and investment capacity. Our intelligent engine
               recommends the most profitable crop for you.</p>
             <div class="service-tags"><span class="tag">Season-based</span><span class="tag">Soil Analysis</span><span
                 class="tag">ROI Optimized</span></div>
-            <a href="crop-advisor.html" class="btn-service-cta" data-i18n="service4_cta"> Profit Maximizer →</a>
+            <a href="crop-advisor.html" class="btn-service-cta" data-i18n="service4_cta"><i data-lucide="brain" class="ah-icon"></i> Profit Maximizer →</a>
           </div>
         </div>
       </div>
@@ -1576,6 +1602,9 @@ Karan Gawali</p>
 
   </script>
   <!-- ===== [OTP-SCRIPT-END] ===== -->
+
+  <!-- ===== [ICONS-INIT] Initialize Lucide icons ===== -->
+  <script>lucide.createIcons();</script>
 
 </body>
 

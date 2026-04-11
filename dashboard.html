@@ -12,10 +12,33 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&family=Inter:wght@400;500&family=Poppins:wght@500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/animations.css">
+
+    <!-- ===== [ICONS-CDN] Lucide Icons ===== -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- ===== [ICONS-STYLES-START] Safe additive icon + typography ===== -->
+    <style>
+      .ah-icon {
+        width: 16px; height: 16px;
+        margin-right: 5px;
+        vertical-align: middle;
+        flex-shrink: 0;
+        display: inline-block;
+      }
+      .ah-icon-lg { width: 24px; height: 24px; }
+      .ah-green  { color: #16a34a; }
+      .ah-blue   { color: #3b82f6; }
+      .ah-purple { color: #7c3aed; }
+      .ah-yellow { color: #ca8a04; }
+      .ah-gray   { color: #6b7280; }
+      .ah-red    { color: #dc2626; }
+      h1, h2, h3, h4 { font-family: 'Poppins', 'DM Sans', sans-serif; }
+    </style>
+    <!-- ===== [ICONS-STYLES-END] ===== -->
 
     <!-- ===== [PHOTO-STYLES-START] Cropper.js CDN ===== -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
@@ -1060,13 +1083,13 @@
             <!-- ===== [PHOTO-HTML-END] ===== -->
 
             <nav class="dash-nav">
-                <button class="dash-nav-link active" data-section="overview" id="nav-overview">📊 Overview</button>
-                <button class="dash-nav-link" data-section="calculations" id="nav-calculations">🧪 My Calculations</button>
-                <button class="dash-nav-link" data-section="crops" id="nav-crops">🌱 Crop History</button>
-                <button class="dash-nav-link" data-section="saved" id="nav-saved">🏛️ Saved Schemes</button>
-                <button class="dash-nav-link" data-section="profile" id="nav-profile">👤 Profile</button>
+                <button class="dash-nav-link active" data-section="overview" id="nav-overview"><i data-lucide="layout-dashboard" class="ah-icon ah-blue"></i> Overview</button>
+                <button class="dash-nav-link" data-section="calculations" id="nav-calculations"><i data-lucide="flask-conical" class="ah-icon ah-green"></i> My Calculations</button>
+                <button class="dash-nav-link" data-section="crops" id="nav-crops"><i data-lucide="leaf" class="ah-icon ah-green"></i> Crop History</button>
+                <button class="dash-nav-link" data-section="saved" id="nav-saved"><i data-lucide="file-text" class="ah-icon ah-yellow"></i> Saved Schemes</button>
+                <button class="dash-nav-link" data-section="profile" id="nav-profile"><i data-lucide="user" class="ah-icon ah-gray"></i> Profile</button>
             </nav>
-            <button class="btn-logout-sidebar" id="dashLogout">🚪 Logout</button>
+            <button class="btn-logout-sidebar" id="dashLogout"><i data-lucide="log-out" class="ah-icon ah-red"></i> Logout</button>
         </aside>
 
         <!-- Main Content -->
@@ -1079,7 +1102,7 @@
 
             <!-- ── OVERVIEW SECTION ── -->
             <section class="dash-section active" id="section-overview">
-                <h1 class="dash-page-title">Dashboard Overview</h1>
+                <h1 class="dash-page-title"><i data-lucide="layout-dashboard" class="ah-icon ah-blue"></i>Dashboard Overview</h1>
                 <div class="dash-stats-grid">
                     <div class="dash-stat-card">
                         <span class="dash-stat-icon">🧪</span>
@@ -1100,10 +1123,10 @@
                 <div class="dash-quick-actions">
                     <h3>Quick Actions</h3>
                     <div class="quick-actions-grid">
-                        <a href="fertilizer.html" class="quick-action-card">🧪<span>New Calculation</span></a>
-                        <a href="crop-advisor.html" class="quick-action-card">🌱<span>Get Crop Advice</span></a>
-                        <a href="weather.html" class="quick-action-card">🌤️<span>Check Weather</span></a>
-                        <a href="schemes.html" class="quick-action-card">🏛️<span>Browse Schemes</span></a>
+                        <a href="fertilizer.html" class="quick-action-card"><i data-lucide="leaf" class="ah-icon-lg ah-green"></i><span>New Calculation</span></a>
+                        <a href="crop-advisor.html" class="quick-action-card"><i data-lucide="brain" class="ah-icon-lg ah-purple"></i><span>Get Crop Advice</span></a>
+                        <a href="weather.html" class="quick-action-card"><i data-lucide="cloud-sun" class="ah-icon-lg ah-blue"></i><span>Check Weather</span></a>
+                        <a href="schemes.html" class="quick-action-card"><i data-lucide="file-text" class="ah-icon-lg ah-yellow"></i><span>Browse Schemes</span></a>
                     </div>
                 </div>
             </section>
@@ -1111,7 +1134,7 @@
             <!-- ── MY CALCULATIONS SECTION ── -->
             <section class="dash-section" id="section-calculations">
                 <div class="section-header">
-                    <h2 class="section-title">🧪 My Calculations</h2>
+                    <h2 class="section-title"><i data-lucide="flask-conical" class="ah-icon ah-green"></i>My Calculations</h2>
                     <span class="section-meta">Latest 10 records</span>
                 </div>
                 <div id="calculations-list">
@@ -1124,7 +1147,7 @@
             <!-- ── CROP HISTORY SECTION ── -->
             <section class="dash-section" id="section-crops">
                 <div class="section-header">
-                    <h2 class="section-title">🌱 Crop Advisor History</h2>
+                    <h2 class="section-title"><i data-lucide="leaf" class="ah-icon ah-green"></i>Crop Advisor History</h2>
                     <span class="section-meta">Latest 10 records</span>
                 </div>
                 <div id="crops-list">
@@ -1137,7 +1160,7 @@
             <!-- ── SAVED SCHEMES SECTION ── -->
             <section class="dash-section" id="section-saved">
                 <div class="section-header">
-                    <h2 class="section-title">🏛️ Saved Schemes</h2>
+                    <h2 class="section-title"><i data-lucide="file-text" class="ah-icon ah-yellow"></i>Saved Schemes</h2>
                     <a href="schemes.html" style="font-size:0.83rem; color:#10B981; text-decoration:none; font-weight:600;">+ Browse more</a>
                 </div>
                 <div id="saved-list">
@@ -1669,6 +1692,9 @@
 
     </script>
     <!-- ===== [PHOTO-SCRIPT-END] ===== -->
+
+    <!-- ===== [ICONS-INIT] Initialize Lucide icons ===== -->
+    <script>lucide.createIcons();</script>
 </body>
 
 </html>
