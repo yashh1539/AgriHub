@@ -1053,7 +1053,7 @@
                     <!-- [PHOTO-REPLACED: "👋 Hello" static text — now mini avatar + first name] -->
                     <span class="user-greeting" id="userGreeting">
                         <span id="navAvatar" class="nav-avatar"></span>
-                        👋 Hello, <span id="navFirstName">Farmer</span>
+                        <i data-lucide="hand-metal" class="ah-icon"></i> Hello, <span id="navFirstName">Farmer</span>
                     </span>
                     <button class="btn-nav-outline" id="logoutBtn">Logout</button>
                 </div>
@@ -1074,11 +1074,11 @@
                 <!-- ring wraps ONLY circle + camera btn so absolute positioning is local -->
                 <div class="profile-avatar-ring">
                     <div class="profile-avatar" id="sidebarAvatar" title="Click to change photo"></div>
-                    <button class="avatar-edit-btn" id="avatarEditBtn" title="Change photo" aria-label="Change photo">📷</button>
+                    <button class="avatar-edit-btn" id="avatarEditBtn" title="Change photo" aria-label="Change photo"><i data-lucide="camera" style="width:13px;height:13px;"></i></button>
                 </div>
                 <div class="profile-name" id="sidebarName">--</div>
                 <div class="profile-mobile" id="sidebarMobile">--</div>
-                <div class="profile-badge">🌾 Farmer</div>
+                <div class="profile-badge"><i data-lucide="wheat" class="ah-icon ah-green" style="width:13px;height:13px;"></i> Farmer</div>
             </div>
             <!-- ===== [PHOTO-HTML-END] ===== -->
 
@@ -1105,17 +1105,17 @@
                 <h1 class="dash-page-title"><i data-lucide="layout-dashboard" class="ah-icon ah-blue"></i>Dashboard Overview</h1>
                 <div class="dash-stats-grid">
                     <div class="dash-stat-card">
-                        <span class="dash-stat-icon">🧪</span>
+                        <span class="dash-stat-icon"><i data-lucide="flask-conical" style="width:28px;height:28px;color:#10B981;"></i></span>
                         <span class="dash-stat-value" id="stat-calculations">0</span>
                         <span class="dash-stat-label">Calculations Done</span>
                     </div>
                     <div class="dash-stat-card">
-                        <span class="dash-stat-icon">🌱</span>
+                        <span class="dash-stat-icon"><i data-lucide="leaf" style="width:28px;height:28px;color:#10B981;"></i></span>
                         <span class="dash-stat-value" id="stat-crops">0</span>
                         <span class="dash-stat-label">Crops Analyzed</span>
                     </div>
                     <div class="dash-stat-card">
-                        <span class="dash-stat-icon">🏛️</span>
+                        <span class="dash-stat-icon"><i data-lucide="landmark" style="width:28px;height:28px;color:#10B981;"></i></span>
                         <span class="dash-stat-value" id="stat-schemes">0</span>
                         <span class="dash-stat-label">Saved Schemes</span>
                     </div>
@@ -1172,7 +1172,7 @@
 
             <!-- ── PROFILE SECTION ── -->
             <section class="dash-section" id="section-profile">
-                <h2 class="section-title" style="margin-bottom:24px;">👤 My Profile</h2>
+                <h2 class="section-title" style="margin-bottom:24px;"><i data-lucide="user" class="ah-icon ah-gray"></i>My Profile</h2>
                 <!-- [PHOTO-REPLACED: "Loading profile…" spinner — now full profile form] -->
                 <div class="profile-card" id="profile-card">
                     <div class="dash-loading">
@@ -1189,17 +1189,17 @@
             <div class="photo-sheet-handle"></div>
             <div class="photo-sheet-title">Profile Photo</div>
             <button class="photo-sheet-btn" id="optCamera">
-                <span>📷</span> <span data-i18n="take_photo">Take Photo</span>
+                <i data-lucide="camera" class="ah-icon-lg"></i> <span data-i18n="take_photo">Take Photo</span>
             </button>
             <button class="photo-sheet-btn" id="optGallery">
-                <span>🖼️</span> <span data-i18n="choose_gallery">Choose from Gallery</span>
+                <i data-lucide="image" class="ah-icon-lg"></i> <span data-i18n="choose_gallery">Choose from Gallery</span>
             </button>
             <div class="photo-sheet-divider"></div>
             <button class="photo-sheet-btn remove-btn" id="optRemove" style="display:none;">
-                <span>🗑️</span> <span data-i18n="remove_photo">Remove Photo</span>
+                <i data-lucide="trash-2" class="ah-icon-lg" style="color:#dc2626;"></i> <span data-i18n="remove_photo">Remove Photo</span>
             </button>
             <button class="photo-sheet-btn cancel-btn" id="optCancel">
-                <span>✕</span> Cancel
+                <i data-lucide="x" class="ah-icon"></i> Cancel
             </button>
         </div>
     </div>
@@ -1211,13 +1211,13 @@
     <!-- Crop Modal -->
     <div class="crop-modal-overlay" id="cropModalOverlay">
         <div class="crop-modal-inner">
-            <div class="crop-modal-title">✂️ Crop your photo</div>
+            <div class="crop-modal-title"><i data-lucide="crop" class="ah-icon"></i> Crop your photo</div>
             <div class="crop-canvas-wrap">
                 <img id="cropImage" src="" alt="Crop preview">
             </div>
             <div class="crop-modal-actions">
-                <button class="btn-crop-use" id="btnUseCrop">✓ Use This Photo</button>
-                <button class="btn-crop-cancel" id="btnCancelCrop">✕ Cancel</button>
+                <button class="btn-crop-use" id="btnUseCrop"><i data-lucide="check" class="ah-icon"></i>Use This Photo</button>
+                <button class="btn-crop-cancel" id="btnCancelCrop"><i data-lucide="x" class="ah-icon"></i>Cancel</button>
             </div>
         </div>
     </div>
