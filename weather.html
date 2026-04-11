@@ -13,10 +13,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&family=Inter:wght@400;500&family=Poppins:wght@500;600;700&display=swap"
         rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/animations.css">
+    <style>
+      .ah-icon{width:16px;height:16px;margin-right:5px;vertical-align:middle;flex-shrink:0;display:inline-block;}
+      .ah-icon-lg{width:22px;height:22px;}
+      .ah-green{color:#16a34a;}.ah-blue{color:#3b82f6;}.ah-purple{color:#7c3aed;}
+      .ah-yellow{color:#ca8a04;}.ah-gray{color:#6b7280;}.ah-orange{color:#ea580c;}
+      h1,h2,h3,h4{font-family:'Poppins','DM Sans',sans-serif;}
+    </style>
 </head>
 
 <body>
@@ -26,9 +34,11 @@
             <div class="nav-brand"><span class="brand-icon">🌾</span><a href="index.html" class="brand-text">Agri<span
                         class="brand-accent">Hub</span></a></div>
             <nav class="nav-links" id="navLinks">
-                <a href="index.html">Home</a><a href="fertilizer.html">Fertilizer</a><a
-                    href="schemes.html">Schemes</a><a href="weather.html" class="active">Weather</a><a
-                    href="crop-advisor.html">Crop Advisor</a>
+                <a href="index.html"><i data-lucide="home" class="ah-icon ah-green"></i>Home</a>
+                <a href="fertilizer.html"><i data-lucide="leaf" class="ah-icon ah-green"></i>Fertilizer</a>
+                <a href="schemes.html"><i data-lucide="file-text" class="ah-icon ah-yellow"></i>Schemes</a>
+                <a href="weather.html" class="active"><i data-lucide="cloud-sun" class="ah-icon ah-blue"></i>Weather</a>
+                <a href="crop-advisor.html"><i data-lucide="brain" class="ah-icon ah-purple"></i>Crop Advisor</a>
             </nav>
             <div class="nav-actions">
                 <select id="languageSelector" class="lang-select" aria-label="Select Language">
@@ -55,7 +65,7 @@
             <div class="hero-overlay"></div>
         </div>
         <div class="page-hero-content animate-fade-up">
-            <h1 data-i18n="weather_title">Live Weather Forecast</h1>
+            <h1 data-i18n="weather_title"><i data-lucide="cloud-sun" class="ah-icon-lg ah-blue"></i>Live Weather Forecast</h1>
             <p data-i18n="weather_subtitle">Real-time conditions for your farm</p>
         </div>
     </section>
@@ -64,10 +74,9 @@
         <div class="weather-widget animate-fade-up">
             <div id="weatherInitial" class="weather-initial">
                 <div class="weather-init-icon"></div>
-                <h2>Get Real-Time Weather</h2>
+                <h2><i data-lucide="map-pin" class="ah-icon ah-blue"></i>Get Real-Time Weather</h2>
                 <p>Allow location access to see weather conditions at your farm location.</p>
-                <button class="btn-primary btn-large" id="detectLocation"><span id="detectBtnText">📍 Detect My
-                        Location</span></button>
+                <button class="btn-primary btn-large" id="detectLocation"><span id="detectBtnText"><i data-lucide="map-pin" class="ah-icon"></i>Detect My Location</span></button>
                 <p class="weather-privacy-note"> Your location is used only for weather lookup and not stored.</p>
             </div>
             <div id="weatherLoading" class="weather-loading hidden">
@@ -132,6 +141,7 @@
     <script src="assets/js/main.js"></script>
     <script src="assets/js/auth.js"></script>
     <script src="assets/js/weather.js"></script>
+    <script>lucide.createIcons();</script>
 </body>
 
 </html>

@@ -18,10 +18,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&family=Inter:wght@400;500&family=Poppins:wght@500;600;700&display=swap"
         rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/animations.css">
+    <style>
+      .ah-icon{width:16px;height:16px;margin-right:5px;vertical-align:middle;flex-shrink:0;display:inline-block;}
+      .ah-icon-lg{width:22px;height:22px;}
+      .ah-green{color:#16a34a;}.ah-blue{color:#3b82f6;}.ah-purple{color:#7c3aed;}
+      .ah-yellow{color:#ca8a04;}.ah-gray{color:#6b7280;}.ah-orange{color:#ea580c;}
+      h1,h2,h3,h4{font-family:'Poppins','DM Sans',sans-serif;}
+    </style>
 </head>
 
 <body>
@@ -35,11 +43,11 @@
                 <a href="index.html" class="brand-text">Agri<span class="brand-accent">Hub</span></a>
             </div>
             <nav class="nav-links" id="navLinks">
-                <a href="index.html">Home</a>
-                <a href="fertilizer.html" class="active">Fertilizer</a>
-                <a href="schemes.html">Schemes</a>
-                <a href="weather.html">Weather</a>
-                <a href="crop-advisor.html">Crop Advisor</a>
+                <a href="index.html"><i data-lucide="home" class="ah-icon ah-green"></i>Home</a>
+                <a href="fertilizer.html" class="active"><i data-lucide="leaf" class="ah-icon ah-green"></i>Fertilizer</a>
+                <a href="schemes.html"><i data-lucide="file-text" class="ah-icon ah-yellow"></i>Schemes</a>
+                <a href="weather.html"><i data-lucide="cloud-sun" class="ah-icon ah-blue"></i>Weather</a>
+                <a href="crop-advisor.html"><i data-lucide="brain" class="ah-icon ah-purple"></i>Crop Advisor</a>
             </nav>
             <div class="nav-actions">
                 <select id="languageSelector" class="lang-select" aria-label="Select Language">
@@ -71,7 +79,7 @@
             <div class="hero-overlay"></div>
         </div>
         <div class="page-hero-content animate-fade-up">
-            <h1 data-i18n="fert_title">Fertilizer Calculator</h1>
+            <h1 data-i18n="fert_title"><i data-lucide="leaf" class="ah-icon-lg ah-green"></i>Fertilizer Calculator</h1>
             <p data-i18n="fert_subtitle">Science-based dosage for your crops</p>
         </div>
     </section>
@@ -81,7 +89,7 @@
         <div class="calculator-card animate-fade-up">
             <div class="calc-header">
                 <span class="calc-icon"></span>
-                <h2>Get Your Fertilizer Recommendation</h2>
+                <h2><i data-lucide="calculator" class="ah-icon ah-green"></i>Get Your Fertilizer Recommendation</h2>
                 <p>Enter your land details to get precise NPK dosages</p>
             </div>
             <form id="fertilizerForm">
@@ -128,13 +136,13 @@
                     </select>
                 </div>
                 <button type="submit" class="btn-primary btn-full">
-                    <span id="calcBtnText"> Calculate Dosage</span>
+                    <span id="calcBtnText"><i data-lucide="flask-conical" class="ah-icon"></i>Calculate Dosage</span>
                 </button>
             </form>
 
             <div id="fertilizerResults" class="results-section hidden">
                 <div class="results-header">
-                    <h3> Fertilizer Recommendation</h3>
+                    <h3><i data-lucide="leaf" class="ah-icon ah-green"></i>Fertilizer Recommendation</h3>
                     <p id="resultsSubtitle">For <strong id="resultsLand"></strong> acres of <strong
                             id="resultsCrop"></strong></p>
                 </div>
@@ -173,8 +181,8 @@
                 <div class="result-note"> These are general recommendations. For precise dosage, get your <strong>Soil
                         Health Card</strong> tested at your nearest Krishi Kendra.</div>
                 <div class="result-actions">
-                    <button class="btn-primary" onclick="window.print()"> Print Report</button>
-                    <button class="btn-outline" id="resetCalculator"> New Calculation</button>
+                    <button class="btn-primary" onclick="window.print()"><i data-lucide="printer" class="ah-icon"></i>Print Report</button>
+                    <button class="btn-outline" id="resetCalculator"><i data-lucide="rotate-ccw" class="ah-icon"></i>New Calculation</button>
                 </div>
             </div>
         </div>
@@ -202,6 +210,7 @@
     <script src="assets/js/main.js"></script>
     <script src="assets/js/auth.js"></script>
     <script src="assets/js/fertilizer.js"></script>
+    <script>lucide.createIcons();</script>
 </body>
 
 </html>
