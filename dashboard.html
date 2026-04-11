@@ -544,14 +544,19 @@
             padding: 20px 0 24px;
             border-bottom: 1px solid var(--border-color, #e5e7eb);
             margin-bottom: 20px;
+        }
+
+        /* Inner container that wraps ONLY the circle + camera btn */
+        .profile-avatar-ring {
             position: relative;
+            display: inline-block;
+            margin-bottom: 10px;
         }
 
         .profile-avatar {
             width: 88px;
             height: 88px;
             border-radius: 50%;
-            margin: 0 auto 10px;
             overflow: hidden;
             border: 3px solid #10B981;
             cursor: pointer;
@@ -576,28 +581,30 @@
             border-radius: 50%;
         }
 
+        /* Camera icon: bottom-right of the circle, overlapping border */
         .avatar-edit-btn {
             position: absolute;
-            bottom: 46px;
-            right: calc(50% - 54px);
-            width: 28px;
-            height: 28px;
+            bottom: 2px;
+            right: 2px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             background: #fff;
             border: 2px solid #10B981;
-            font-size: 13px;
+            font-size: 12px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.18);
             transition: background 0.2s, transform 0.2s;
             z-index: 2;
+            line-height: 1;
         }
 
         .avatar-edit-btn:hover {
             background: #f0fdf4;
-            transform: scale(1.1);
+            transform: scale(1.12);
         }
 
         .profile-name {
@@ -1041,8 +1048,11 @@
             <!-- Original: <div class="user-profile-card"><div class="user-avatar-large"></div><h3 id="dashUserName">--</h3> ... -->
             <!-- ===== [PHOTO-HTML-START] Sidebar Avatar ===== -->
             <div class="profile-avatar-wrap" id="sidebarAvatarWrap">
-                <div class="profile-avatar" id="sidebarAvatar" title="Click to change photo"></div>
-                <button class="avatar-edit-btn" id="avatarEditBtn" title="Change photo" aria-label="Change photo">📷</button>
+                <!-- ring wraps ONLY circle + camera btn so absolute positioning is local -->
+                <div class="profile-avatar-ring">
+                    <div class="profile-avatar" id="sidebarAvatar" title="Click to change photo"></div>
+                    <button class="avatar-edit-btn" id="avatarEditBtn" title="Change photo" aria-label="Change photo">📷</button>
+                </div>
                 <div class="profile-name" id="sidebarName">--</div>
                 <div class="profile-mobile" id="sidebarMobile">--</div>
                 <div class="profile-badge">🌾 Farmer</div>
