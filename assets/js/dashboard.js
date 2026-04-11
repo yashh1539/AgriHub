@@ -259,64 +259,10 @@ async function deleteRecord(table, id, refreshFn, statEl) {
 
 /* ── Load Profile ── */
 async function loadProfile(user) {
-    const container = document.getElementById('profile-card');
-    if (!container) return;
-
-    try {
-        // Try to get profile from user_profiles table
-        let profileName   = user.user_metadata?.full_name || localStorage.getItem('agrihub_user_name') || '—';
-        let profileMobile = user.user_metadata?.mobile_number || '—';
-
-        try {
-            const { data: profile } = await supabaseClient
-                .from('user_profiles')
-                .select('full_name, mobile_number')
-                .eq('user_id', user.id)
-                .single();
-            if (profile?.full_name)     profileName   = profile.full_name;
-            if (profile?.mobile_number) profileMobile = profile.mobile_number;
-        } catch (_) { /* use metadata fallback */ }
-
-        // Mask mobile: show only last 4 digits
-        const maskedMobile = profileMobile !== '—'
-            ? '•••• •••• ' + String(profileMobile).slice(-4)
-            : '—';
-
-        // Get total activity
-        const [calcRes, cropRes, schemeRes] = await Promise.all([
-            supabaseClient.from('fertilizer_calculations').select('*', { count: 'exact', head: true }).eq('user_id', user.id),
-            supabaseClient.from('crop_advisor_history').select('*', { count: 'exact', head: true }).eq('user_id', user.id),
-            supabaseClient.from('saved_schemes').select('*', { count: 'exact', head: true }).eq('user_id', user.id)
-        ]);
-
-        const totalActivity = (calcRes.count ?? 0) + (cropRes.count ?? 0) + (schemeRes.count ?? 0);
-
-        container.innerHTML = `
-            <div class="profile-field">
-                <span class="profile-label">Full Name</span>
-                <span class="profile-value">👤 ${escapeHtml(profileName)}</span>
-            </div>
-            <div class="profile-field">
-                <span class="profile-label">Mobile</span>
-                <span class="profile-value">📱 ${maskedMobile}</span>
-            </div>
-            <div class="profile-field">
-                <span class="profile-label">Member Since</span>
-                <span class="profile-value">📅 ${formatDate(user.created_at)}</span>
-            </div>
-            <div class="profile-field">
-                <span class="profile-label">Total Activity</span>
-                <span class="profile-value">⚡ ${totalActivity} action${totalActivity !== 1 ? 's' : ''}</span>
-            </div>
-            <div class="profile-field">
-                <span class="profile-label">Account Status</span>
-                <span class="profile-value" style="color:#10B981; font-weight:600;">✅ Active</span>
-            </div>`;
-
-    } catch (e) {
-        console.warn('[AgriHub] loadProfile error:', e.message);
-        container.innerHTML = errorState('Could not load profile. Please check your connection.');
-    }
+    // [PHOTO-REPLACED: static display replaced by buildProfileForm() from photo script]
+    // Profile form is built by window.initPhotoSystem which is called after auth.
+    // Nothing to do here — buildProfileForm handles the profile-card container.
+    // This function is kept for backward compatibility.
 }
 
 /* ── Helper: escape HTML ── */
@@ -402,7 +348,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             loadCalculations(user.id);
             loadCropHistory(user.id);
             loadSavedSchemes(user.id);
-            loadProfile(user);
+
+            // [PHOTO-ADDED] Initialize photo system (sidebar avatar, profile form, upload sheet)
+            if (typeof window.initPhotoSystem === 'function') {
+                window.initPhotoSystem(user);
+            } else {
+                // Fallback: wait for photo script to load
+                window.addEventListener('load', () => {
+                    if (typeof window.initPhotoSystem === 'function') window.initPhotoSystem(user);
+                });
+            }
 
             showLastUpdated();
         } catch (e) {

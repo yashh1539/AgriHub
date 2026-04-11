@@ -16,6 +16,11 @@
         rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/animations.css">
+
+    <!-- ===== [PHOTO-STYLES-START] Cropper.js CDN ===== -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+    <!-- ===== [PHOTO-STYLES-END] ===== -->
+
     <style>
         /* ── Dashboard-specific styles ── */
         .dashboard-layout {
@@ -47,18 +52,8 @@
             margin-bottom: 20px;
         }
 
-        .user-avatar-large {
-            width: 72px;
-            height: 72px;
-            background: linear-gradient(135deg, #10B981, #059669);
-            border-radius: 50%;
-            margin: 0 auto 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-        }
-        .user-avatar-large::after { content: '\1F468\200D\1F33E'; font-size: 1.6rem; }
+        /* [PHOTO-REPLACED: .user-avatar-large emoji placeholder — now real avatar component] */
+        /* Original: .user-avatar-large { width:72px; height:72px; background:gradient; ... } */
 
         .user-profile-card h3 {
             font-size: 1rem;
@@ -371,7 +366,7 @@
             border: 1px solid var(--border-color, #e5e7eb);
             border-radius: 16px;
             padding: 28px 28px;
-            max-width: 600px;
+            max-width: 640px;
             box-shadow: 0 1px 4px rgba(0,0,0,0.05);
         }
 
@@ -540,10 +535,474 @@
             align-items: center;
             flex-wrap: wrap;
         }
+
+        /* ===== [PHOTO-STYLES-START] Profile Photo Styles ===== */
+
+        /* Sidebar Avatar */
+        .profile-avatar-wrap {
+            text-align: center;
+            padding: 20px 0 24px;
+            border-bottom: 1px solid var(--border-color, #e5e7eb);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .profile-avatar {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            overflow: hidden;
+            border: 3px solid #10B981;
+            cursor: pointer;
+            position: relative;
+            background: #f0fdf4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .profile-avatar:hover {
+            border-color: #059669;
+            box-shadow: 0 0 0 4px rgba(16,185,129,0.15);
+        }
+
+        .profile-avatar img,
+        .profile-avatar canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .avatar-edit-btn {
+            position: absolute;
+            bottom: 46px;
+            right: calc(50% - 54px);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid #10B981;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: background 0.2s, transform 0.2s;
+            z-index: 2;
+        }
+
+        .avatar-edit-btn:hover {
+            background: #f0fdf4;
+            transform: scale(1.1);
+        }
+
+        .profile-name {
+            font-weight: 600;
+            font-size: 0.98rem;
+            color: var(--text-primary, #111827);
+            margin-bottom: 2px;
+        }
+
+        .profile-mobile {
+            font-size: 0.78rem;
+            color: var(--text-secondary, #6b7280);
+            margin-bottom: 8px;
+        }
+
+        .profile-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navbar mini avatar */
+        .nav-avatar {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            overflow: hidden;
+            vertical-align: middle;
+            margin-right: 6px;
+            border: 1.5px solid #10B981;
+            background: #f0fdf4;
+            flex-shrink: 0;
+        }
+
+        .nav-avatar img,
+        .nav-avatar canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        /* Bottom sheet upload modal */
+        .photo-sheet-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+
+        .photo-sheet-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        @media (min-width: 600px) {
+            .photo-sheet-overlay { align-items: center; }
+            .photo-sheet { border-radius: 16px !important; max-width: 360px; width: 100%; }
+        }
+
+        .photo-sheet {
+            background: #fff;
+            border-radius: 20px 20px 0 0;
+            padding: 24px 20px 32px;
+            width: 100%;
+            transform: translateY(30px);
+            transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+            box-shadow: 0 -4px 32px rgba(0,0,0,0.12);
+        }
+
+        .photo-sheet-overlay.open .photo-sheet {
+            transform: translateY(0);
+        }
+
+        .photo-sheet-handle {
+            width: 40px;
+            height: 4px;
+            background: #d1d5db;
+            border-radius: 2px;
+            margin: 0 auto 20px;
+        }
+
+        .photo-sheet-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .photo-sheet-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            background: transparent;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #374151;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: background 0.2s;
+            text-align: left;
+        }
+
+        .photo-sheet-btn:hover { background: #f9fafb; }
+
+        .photo-sheet-btn.remove-btn { color: #ef4444; }
+        .photo-sheet-btn.cancel-btn { color: #6b7280; margin-top: 4px; }
+
+        .photo-sheet-divider {
+            height: 1px;
+            background: #f3f4f6;
+            margin: 8px 0;
+        }
+
+        /* Crop modal */
+        .crop-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 1100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+
+        .crop-modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .crop-modal-inner {
+            background: #111827;
+            border-radius: 16px;
+            padding: 20px;
+            max-width: 480px;
+            width: 95%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .crop-modal-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f9fafb;
+            text-align: center;
+        }
+
+        .crop-canvas-wrap {
+            width: 100%;
+            max-height: 360px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #000;
+        }
+
+        .crop-canvas-wrap img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .crop-modal-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-crop-use {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-crop-use:hover { opacity: 0.9; }
+
+        .btn-crop-cancel {
+            flex: 1;
+            padding: 12px;
+            background: #374151;
+            color: #d1d5db;
+            border: none;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-crop-cancel:hover { background: #4b5563; }
+
+        /* Profile form styles */
+        .profile-form-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .profile-photo-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 24px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .profile-photo-large {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #10B981;
+            background: #f0fdf4;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-photo-large img,
+        .profile-photo-large canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .btn-change-photo {
+            padding: 8px 16px;
+            border: 1.5px solid #10B981;
+            color: #10B981;
+            background: transparent;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.83rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-change-photo:hover {
+            background: #10B981;
+            color: #fff;
+        }
+
+        .profile-form-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .profile-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .profile-form-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-form-group input,
+        .profile-form-group select {
+            padding: 10px 14px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            color: #111827;
+            background: #fff;
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+
+        .profile-form-group input:focus,
+        .profile-form-group select:focus {
+            outline: none;
+            border-color: #10B981;
+            box-shadow: 0 0 0 3px rgba(16,185,129,0.1);
+        }
+
+        .profile-form-group input:read-only {
+            background: #f9fafb;
+            color: #6b7280;
+        }
+
+        .profile-form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .profile-form-divider {
+            height: 1px;
+            background: #f3f4f6;
+            margin: 8px 0;
+        }
+
+        .profile-readonly-note {
+            font-size: 0.75rem;
+            color: #9ca3af;
+            margin-top: 2px;
+        }
+
+        .profile-lang-radios {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding-top: 4px;
+        }
+
+        .profile-lang-radio {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #374151;
+        }
+
+        .profile-lang-radio input[type="radio"] {
+            width: auto;
+            accent-color: #10B981;
+        }
+
+        .profile-member-since {
+            font-size: 0.82rem;
+            color: #9ca3af;
+            padding-top: 8px;
+            border-top: 1px solid #f3f4f6;
+            margin-top: 8px;
+        }
+
+        .btn-save-profile {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.2s;
+            margin-top: 20px;
+        }
+
+        .btn-save-profile:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn-save-profile:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        /* ===== [PHOTO-STYLES-END] ===== */
     </style>
 </head>
 
 <body>
+    <!-- ===== [AUTH-GUARD-START] ===== -->
+    <script>
+    /* Auth guard: runs synchronously before any content renders.
+       Supabase session is checked asynchronously in dashboard.js,
+       but we also handle the immediate redirect for ?requireLogin=1 */
+    (function() {
+        const params = new URLSearchParams(location.search);
+        if (params.get('requireLogin') === '1') {
+            // Already going to be redirected by dashboard.js, just hide briefly
+            document.documentElement.style.visibility = 'hidden';
+        }
+    })();
+    </script>
+    <!-- ===== [AUTH-GUARD-END] ===== -->
+
     <header class="navbar scrolled" id="navbar">
         <div class="nav-container">
             <div class="nav-brand"><span class="brand-icon">🌾</span><a href="index.html" class="brand-text">Agri<span
@@ -561,7 +1020,11 @@
                 </select>
                 <div id="authButtons" class="hidden"><button class="btn-nav-outline" id="openLogin">Login</button></div>
                 <div id="userMenu" class="user-menu">
-                    <span class="user-greeting" id="userGreeting">👋 Hello</span>
+                    <!-- [PHOTO-REPLACED: "👋 Hello" static text — now mini avatar + first name] -->
+                    <span class="user-greeting" id="userGreeting">
+                        <span id="navAvatar" class="nav-avatar"></span>
+                        👋 Hello, <span id="navFirstName">Farmer</span>
+                    </span>
                     <button class="btn-nav-outline" id="logoutBtn">Logout</button>
                 </div>
             </div>
@@ -574,12 +1037,18 @@
     <div class="dashboard-layout">
         <!-- Sidebar -->
         <aside class="dashboard-sidebar">
-            <div class="user-profile-card">
-                <div class="user-avatar-large"></div>
-                <h3 id="dashUserName">--</h3>
-                <p id="dashUserMobile">--</p>
-                <span class="user-badge">🌾 Farmer</span>
+            <!-- [PHOTO-REPLACED: .user-profile-card with emoji avatar — now real avatar component] -->
+            <!-- Original: <div class="user-profile-card"><div class="user-avatar-large"></div><h3 id="dashUserName">--</h3> ... -->
+            <!-- ===== [PHOTO-HTML-START] Sidebar Avatar ===== -->
+            <div class="profile-avatar-wrap" id="sidebarAvatarWrap">
+                <div class="profile-avatar" id="sidebarAvatar" title="Click to change photo"></div>
+                <button class="avatar-edit-btn" id="avatarEditBtn" title="Change photo" aria-label="Change photo">📷</button>
+                <div class="profile-name" id="sidebarName">--</div>
+                <div class="profile-mobile" id="sidebarMobile">--</div>
+                <div class="profile-badge">🌾 Farmer</div>
             </div>
+            <!-- ===== [PHOTO-HTML-END] ===== -->
+
             <nav class="dash-nav">
                 <button class="dash-nav-link active" data-section="overview" id="nav-overview">📊 Overview</button>
                 <button class="dash-nav-link" data-section="calculations" id="nav-calculations">🧪 My Calculations</button>
@@ -671,6 +1140,7 @@
             <!-- ── PROFILE SECTION ── -->
             <section class="dash-section" id="section-profile">
                 <h2 class="section-title" style="margin-bottom:24px;">👤 My Profile</h2>
+                <!-- [PHOTO-REPLACED: "Loading profile…" spinner — now full profile form] -->
                 <div class="profile-card" id="profile-card">
                     <div class="dash-loading">
                         <div class="spinner-sm"></div> Loading profile…
@@ -680,6 +1150,46 @@
         </main>
     </div>
 
+    <!-- ===== [PHOTO-HTML-START] Photo Upload Bottom Sheet ===== -->
+    <div class="photo-sheet-overlay" id="photoSheetOverlay">
+        <div class="photo-sheet">
+            <div class="photo-sheet-handle"></div>
+            <div class="photo-sheet-title">Profile Photo</div>
+            <button class="photo-sheet-btn" id="optCamera">
+                <span>📷</span> <span data-i18n="take_photo">Take Photo</span>
+            </button>
+            <button class="photo-sheet-btn" id="optGallery">
+                <span>🖼️</span> <span data-i18n="choose_gallery">Choose from Gallery</span>
+            </button>
+            <div class="photo-sheet-divider"></div>
+            <button class="photo-sheet-btn remove-btn" id="optRemove" style="display:none;">
+                <span>🗑️</span> <span data-i18n="remove_photo">Remove Photo</span>
+            </button>
+            <button class="photo-sheet-btn cancel-btn" id="optCancel">
+                <span>✕</span> Cancel
+            </button>
+        </div>
+    </div>
+
+    <!-- Hidden file inputs -->
+    <input type="file" accept="image/*" capture="user" id="cameraInput" hidden>
+    <input type="file" accept="image/jpeg,image/png,image/webp" id="galleryInput" hidden>
+
+    <!-- Crop Modal -->
+    <div class="crop-modal-overlay" id="cropModalOverlay">
+        <div class="crop-modal-inner">
+            <div class="crop-modal-title">✂️ Crop your photo</div>
+            <div class="crop-canvas-wrap">
+                <img id="cropImage" src="" alt="Crop preview">
+            </div>
+            <div class="crop-modal-actions">
+                <button class="btn-crop-use" id="btnUseCrop">✓ Use This Photo</button>
+                <button class="btn-crop-cancel" id="btnCancelCrop">✕ Cancel</button>
+            </div>
+        </div>
+    </div>
+    <!-- ===== [PHOTO-HTML-END] ===== -->
+
     <div class="toast-container" id="toastContainer"></div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="assets/js/supabase-client.js"></script>
@@ -687,6 +1197,468 @@
     <script src="assets/js/main.js"></script>
     <script src="assets/js/auth.js"></script>
     <script src="assets/js/dashboard.js"></script>
+
+    <!-- Cropper.js — dashboard only -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+
+    <!-- ===== [PHOTO-SCRIPT-START] Profile Photo Logic ===== -->
+    <script>
+    /* ══════════════════════════════════════════════════════
+       AgriHub Profile Photo Upload — Surgical Addition
+       Storage: localStorage key 'agrihub_photo_{userId}'
+       Dependencies: Cropper.js (CDN, loaded above)
+    ══════════════════════════════════════════════════════ */
+
+    let _cropperInstance = null;
+    let _currentSupabaseUser = null; // set by dashboard.js init
+
+    /* ── Initials Avatar Generator ── */
+    function generateInitialsAvatar(name, size) {
+        const COLORS = [
+            '#2d8a4e','#1a7a3c','#0d6e2e','#5b8a3c','#3a7a5e',
+            '#2d6b8a','#1a5f7a','#4a6b2d','#7a5b2d','#6b2d5b'
+        ];
+        let hash = 0;
+        for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+        const color = COLORS[Math.abs(hash) % COLORS.length];
+
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Circle background
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Initials
+        const initials = name.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.font = `bold ${Math.floor(size * 0.36)}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(initials, size/2, size/2);
+
+        return canvas;
+    }
+
+    /** Format mobile: "9876543210" → "98765 43210" */
+    function formatMobileDisplay(mobile) {
+        const m = String(mobile).replace(/\D/g, '');
+        if (m.length !== 10) return m;
+        return m.slice(0,5) + ' ' + m.slice(5);
+    }
+
+    /** Render avatar (img or canvas) into a container element */
+    function renderAvatar(container, name, size, photoBase64) {
+        container.innerHTML = '';
+        if (photoBase64) {
+            const img = document.createElement('img');
+            img.src = photoBase64;
+            img.alt = name + ' avatar';
+            container.appendChild(img);
+        } else if (name) {
+            const canvas = generateInitialsAvatar(name, size);
+            container.appendChild(canvas);
+        }
+    }
+
+    /** Refresh both sidebar and navbar avatars */
+    function refreshAvatars(user, photoBase64) {
+        if (!user) return;
+        const name = user.user_metadata?.full_name
+                  || localStorage.getItem('agrihub_user_name')
+                  || 'Farmer';
+        const mobile = user.user_metadata?.mobile_number || '';
+        const photo = photoBase64 !== undefined
+            ? photoBase64
+            : (user.id ? localStorage.getItem('agrihub_photo_' + user.id) : null);
+
+        // Sidebar avatar
+        const sidebarAvatar = document.getElementById('sidebarAvatar');
+        if (sidebarAvatar) renderAvatar(sidebarAvatar, name, 88, photo);
+
+        const sidebarName = document.getElementById('sidebarName');
+        if (sidebarName) sidebarName.textContent = name;
+
+        const sidebarMobile = document.getElementById('sidebarMobile');
+        if (sidebarMobile && mobile) sidebarMobile.textContent = '+91 ' + formatMobileDisplay(mobile);
+
+        // Navbar avatar
+        const navAvatar = document.getElementById('navAvatar');
+        if (navAvatar) renderAvatar(navAvatar, name, 28, photo);
+
+        const navFirstName = document.getElementById('navFirstName');
+        if (navFirstName) navFirstName.textContent = name.split(' ')[0];
+
+        // Profile page large avatar (if visible)
+        const profilePageAvatar = document.getElementById('profilePageAvatar');
+        if (profilePageAvatar) renderAvatar(profilePageAvatar, name, 90, photo);
+
+        // Show/hide remove button in sheet
+        const optRemove = document.getElementById('optRemove');
+        if (optRemove) optRemove.style.display = photo ? 'flex' : 'none';
+    }
+
+    /* ── Compress + Save Photo ── */
+    function compressAndSavePhoto(croppedCanvas, userId, userName) {
+        let base64 = croppedCanvas.toDataURL('image/jpeg', 0.75);
+        // Reduce quality if too large
+        if (base64.length > 100000) {
+            base64 = croppedCanvas.toDataURL('image/jpeg', 0.5);
+        }
+        localStorage.setItem('agrihub_photo_' + userId, base64);
+        return base64;
+    }
+
+    /* ── Open / Close Photo Sheet ── */
+    function openPhotoSheet() {
+        const overlay = document.getElementById('photoSheetOverlay');
+        if (overlay) {
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closePhotoSheet() {
+        const overlay = document.getElementById('photoSheetOverlay');
+        if (overlay) {
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+    }
+
+    /* ── Open / Close Crop Modal ── */
+    function openCropModal(imageSrc) {
+        const overlay = document.getElementById('cropModalOverlay');
+        const img = document.getElementById('cropImage');
+        if (!overlay || !img) return;
+
+        // Destroy any existing cropper
+        if (_cropperInstance) { _cropperInstance.destroy(); _cropperInstance = null; }
+
+        img.src = imageSrc;
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+
+        // Init Cropper.js after image loads
+        img.onload = () => {
+            _cropperInstance = new Cropper(img, {
+                aspectRatio: 1,
+                viewMode: 1,
+                dragMode: 'move',
+                autoCropArea: 0.8,
+                responsive: true,
+                checkOrientation: true,
+                guides: false,
+                background: false,
+            });
+        };
+    }
+
+    function closeCropModal() {
+        const overlay = document.getElementById('cropModalOverlay');
+        if (overlay) overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        if (_cropperInstance) { _cropperInstance.destroy(); _cropperInstance = null; }
+    }
+
+    /* ── Handle File Input ── */
+    function handleFileInput(file) {
+        if (!file) return;
+        closePhotoSheet();
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            openCropModal(e.target.result);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    /* ── Initialize Photo Upload UI ── */
+    function initPhotoUpload(user) {
+        _currentSupabaseUser = user;
+
+        // Avatar click → open sheet
+        document.getElementById('sidebarAvatar')?.addEventListener('click', openPhotoSheet);
+        document.getElementById('avatarEditBtn')?.addEventListener('click', openPhotoSheet);
+
+        // Sheet buttons
+        document.getElementById('optCamera')?.addEventListener('click', () => {
+            document.getElementById('cameraInput').click();
+        });
+
+        document.getElementById('optGallery')?.addEventListener('click', () => {
+            document.getElementById('galleryInput').click();
+        });
+
+        document.getElementById('optRemove')?.addEventListener('click', () => {
+            if (!user?.id) return;
+            if (confirm('Remove your profile photo?')) {
+                localStorage.removeItem('agrihub_photo_' + user.id);
+                refreshAvatars(user, null);
+                closePhotoSheet();
+                showToast('Profile photo removed.', 'info');
+            }
+        });
+
+        document.getElementById('optCancel')?.addEventListener('click', closePhotoSheet);
+
+        // Close sheet on overlay click
+        document.getElementById('photoSheetOverlay')?.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('photoSheetOverlay')) closePhotoSheet();
+        });
+
+        // File inputs
+        document.getElementById('cameraInput')?.addEventListener('change', (e) => {
+            handleFileInput(e.target.files[0]);
+            e.target.value = ''; // reset
+        });
+
+        document.getElementById('galleryInput')?.addEventListener('change', (e) => {
+            handleFileInput(e.target.files[0]);
+            e.target.value = '';
+        });
+
+        // Crop modal buttons
+        document.getElementById('btnUseCrop')?.addEventListener('click', () => {
+            if (!_cropperInstance || !user?.id) return;
+            const canvas = _cropperInstance.getCroppedCanvas({ width: 300, height: 300 });
+            const base64 = compressAndSavePhoto(canvas, user.id, user.user_metadata?.full_name || 'Farmer');
+            closeCropModal();
+            refreshAvatars(user, base64);
+            showToast('✅ Profile photo updated!', 'success');
+        });
+
+        document.getElementById('btnCancelCrop')?.addEventListener('click', () => {
+            closeCropModal();
+            openPhotoSheet();
+        });
+    }
+
+    /* ── Build Profile Form ── */
+    function buildProfileForm(user) {
+        const container = document.getElementById('profile-card');
+        if (!container) return;
+
+        const name    = user.user_metadata?.full_name || localStorage.getItem('agrihub_user_name') || '';
+        const mobile  = user.user_metadata?.mobile_number || '';
+        const photo   = user.id ? localStorage.getItem('agrihub_photo_' + user.id) : null;
+        const created = user.created_at ? new Date(user.created_at).toLocaleDateString('en-IN', {
+            day: '2-digit', month: 'long', year: 'numeric'
+        }) : 'Unknown';
+
+        // Profile data from localStorage (extended fields)
+        let profileExt = {};
+        try { profileExt = JSON.parse(localStorage.getItem('agrihub_profile_ext_' + user.id) || '{}'); } catch(_) {}
+
+        const INDIAN_STATES = [
+            '',
+            'Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat',
+            'Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh',
+            'Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab',
+            'Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand',
+            'West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu',
+            'Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'
+        ];
+
+        const CROPS = [
+            '','Wheat','Rice (Paddy)','Maize (Corn)','Sugarcane','Cotton','Soybean','Groundnut',
+            'Sunflower','Jowar (Sorghum)','Bajra (Pearl Millet)','Tur (Pigeon Pea)','Gram (Chickpea)',
+            'Moong (Green Gram)','Urad (Black Gram)','Lentil (Masoor)','Mustard','Sesame',
+            'Potato','Onion','Tomato'
+        ];
+
+        container.innerHTML = `
+        <div class="profile-form-section">
+            <!-- Photo row -->
+            <div class="profile-photo-row">
+                <div class="profile-photo-large" id="profilePageAvatar"></div>
+                <div>
+                    <button class="btn-change-photo" id="profileChangePhoto" data-i18n="change_photo">📷 Change Photo</button>
+                    <div style="font-size:0.75rem; color:#9ca3af; margin-top:6px;">JPG, PNG or WebP · Max 5MB</div>
+                </div>
+            </div>
+
+            <!-- Form rows -->
+            <div class="profile-form-grid">
+                <div class="profile-form-group">
+                    <label for="pfName">Full Name *</label>
+                    <input type="text" id="pfName" value="${escapeHtml(name)}" placeholder="Your full name" autocomplete="name">
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="pfMobile">Mobile Number</label>
+                    <input type="tel" id="pfMobile" value="${escapeHtml(mobile ? '+91 ' + formatMobileDisplay(mobile) : '')}" readonly>
+                    <div class="profile-readonly-note">🔒 Mobile number cannot be changed</div>
+                </div>
+
+                <div class="profile-form-row">
+                    <div class="profile-form-group">
+                        <label for="pfVillage">Village / Town</label>
+                        <input type="text" id="pfVillage" value="${escapeHtml(profileExt.village||'')}" placeholder="Your village or town">
+                    </div>
+                    <div class="profile-form-group">
+                        <label for="pfDistrict">District</label>
+                        <input type="text" id="pfDistrict" value="${escapeHtml(profileExt.district||'')}" placeholder="Your district">
+                    </div>
+                </div>
+
+                <div class="profile-form-row">
+                    <div class="profile-form-group">
+                        <label for="pfState">State</label>
+                        <select id="pfState">
+                            ${INDIAN_STATES.map(s => `<option value="${s}" ${profileExt.state===s?'selected':''}>${s||'— Select State —'}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="profile-form-group">
+                        <label for="pfLandSize">Land Size (acres)</label>
+                        <input type="number" id="pfLandSize" value="${profileExt.land_size||''}" min="0" step="0.5" placeholder="e.g. 2.5">
+                    </div>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="pfCrop">Primary Crop</label>
+                    <select id="pfCrop">
+                        ${CROPS.map(c => `<option value="${c}" ${profileExt.primary_crop===c?'selected':''}>${c||'— Select Crop —'}</option>`).join('')}
+                    </select>
+                </div>
+
+                <div class="profile-form-group">
+                    <label>Language Preference</label>
+                    <div class="profile-lang-radios">
+                        <label class="profile-lang-radio"><input type="radio" name="pfLang" value="en" ${(profileExt.lang||localStorage.getItem('agrihub_lang')||'en')==='en'?'checked':''}> English</label>
+                        <label class="profile-lang-radio"><input type="radio" name="pfLang" value="hi" ${(profileExt.lang||localStorage.getItem('agrihub_lang')||'en')==='hi'?'checked':''}> हिन्दी</label>
+                        <label class="profile-lang-radio"><input type="radio" name="pfLang" value="mr" ${(profileExt.lang||localStorage.getItem('agrihub_lang')||'en')==='mr'?'checked':''}> मराठी</label>
+                    </div>
+                </div>
+
+                <div class="profile-form-divider"></div>
+                <div class="profile-member-since">📅 Member since: ${created}</div>
+
+                <div id="profileSaveAlert" class="form-alert hidden"></div>
+                <button class="btn-save-profile" id="btnSaveProfile">
+                    💾 <span data-i18n="save_changes">Save Changes</span>
+                </button>
+            </div>
+        </div>`;
+
+        // Render avatar in profile page
+        const profilePageAvatar = document.getElementById('profilePageAvatar');
+        if (profilePageAvatar) renderAvatar(profilePageAvatar, name||'Farmer', 90, photo);
+
+        // Change photo from profile page
+        document.getElementById('profileChangePhoto')?.addEventListener('click', openPhotoSheet);
+
+        // Dirty state tracking
+        let formChanged = false;
+        container.querySelectorAll('input:not([readonly]), select').forEach(el => {
+            el.addEventListener('input', () => { formChanged = true; });
+            el.addEventListener('change', () => { formChanged = true; });
+        });
+
+        // Language radio → update app language
+        container.querySelectorAll('input[name="pfLang"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                if (radio.checked) {
+                    localStorage.setItem('agrihub_lang', radio.value);
+                    if (typeof applyTranslations === 'function') applyTranslations(radio.value);
+                    const selector = document.getElementById('languageSelector');
+                    if (selector) selector.value = radio.value;
+                }
+            });
+        });
+
+        // Unsaved changes warning
+        window.addEventListener('beforeunload', (e) => {
+            if (formChanged) {
+                e.preventDefault();
+                e.returnValue = 'You have unsaved changes. Leave?';
+            }
+        });
+
+        // Save
+        document.getElementById('btnSaveProfile')?.addEventListener('click', async () => {
+            const newName   = document.getElementById('pfName')?.value.trim();
+            const village   = document.getElementById('pfVillage')?.value.trim();
+            const district  = document.getElementById('pfDistrict')?.value.trim();
+            const state     = document.getElementById('pfState')?.value;
+            const landSize  = parseFloat(document.getElementById('pfLandSize')?.value) || null;
+            const crop      = document.getElementById('pfCrop')?.value;
+            const lang      = document.querySelector('input[name="pfLang"]:checked')?.value || 'en';
+
+            if (!newName || newName.length < 2) {
+                showFormAlertProfile('Name must be at least 2 characters.', 'error');
+                return;
+            }
+
+            const saveBtn = document.getElementById('btnSaveProfile');
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<div class="spinner-sm" style="border-top-color:#fff;display:inline-block;width:16px;height:16px;"></div> Saving...';
+
+            // Save extended profile locally
+            const ext = { village, district, state, land_size: landSize, primary_crop: crop, lang };
+            localStorage.setItem('agrihub_profile_ext_' + user.id, JSON.stringify(ext));
+            localStorage.setItem('agrihub_lang', lang);
+
+            // Update name in Supabase user metadata
+            try {
+                if (supabaseClient && newName !== name) {
+                    await supabaseClient.auth.updateUser({ data: { full_name: newName } });
+                    localStorage.setItem('agrihub_user_name', newName);
+                }
+                // Update user_profiles table
+                if (supabaseClient) {
+                    await supabaseClient.from('user_profiles').upsert({
+                        user_id: user.id,
+                        full_name: newName,
+                        mobile_number: user.user_metadata?.mobile_number || '',
+                    }, { onConflict: 'user_id' });
+                }
+            } catch(e) {
+                console.warn('[AgriHub] Profile save error:', e.message);
+            }
+
+            // Refresh sidebar + navbar
+            user.user_metadata = { ...(user.user_metadata||{}), full_name: newName };
+            refreshAvatars(user);
+
+            formChanged = false;
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = '💾 <span data-i18n="save_changes">Save Changes</span>';
+            showFormAlertProfile('✅ Profile saved successfully!', 'success');
+            showToast('Profile saved! 🌾', 'success');
+        });
+
+        function showFormAlertProfile(msg, type) {
+            const el = document.getElementById('profileSaveAlert');
+            if (!el) return;
+            el.textContent = msg;
+            el.className = 'form-alert ' + type;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 4000);
+        }
+    }
+
+    /* Helper used above */
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+            .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    /* ── Hook into dashboard.js DOMContentLoaded ── */
+    /* We expose initPhotoSystem() which dashboard.js calls after auth */
+    window.initPhotoSystem = function(user) {
+        _currentSupabaseUser = user;
+        const photo = user?.id ? localStorage.getItem('agrihub_photo_' + user.id) : null;
+        refreshAvatars(user, photo);
+        initPhotoUpload(user);
+        buildProfileForm(user);
+    };
+
+    </script>
+    <!-- ===== [PHOTO-SCRIPT-END] ===== -->
 </body>
 
 </html>

@@ -48,7 +48,28 @@ const translations = {
     // Crop Advisor
     advisor_title: "AI Crop Advisor", advisor_subtitle: "Find the most profitable crop for you",
     // Schemes
-    schemes_title: "Government Schemes", schemes_subtitle: "15+ central government programs for farmers"
+    schemes_title: "Government Schemes", schemes_subtitle: "15+ central government programs for farmers",
+    // ===== [OTP-ADDED] OTP + Photo keys =====
+    login_tab_pw: "🔑 Password", login_tab_otp: "📱 OTP Login",
+    send_otp: "Send OTP", verify_otp: "Verify OTP",
+    change_number: "Change number",
+    step_details: "Details", step_password: "Password",
+    otp_sent: "OTP sent to", otp_enter: "Enter the 6-digit OTP",
+    otp_wrong: "Incorrect OTP. {n} tries left.",
+    otp_expired: "OTP expired. Request a new one.",
+    otp_resend: "Resend OTP",
+    otp_verified: "Mobile verified ✓",
+    otp_locked: "Too many attempts. Try in 10 min.",
+    resend_in: "Resend in {t}",
+    forgot_pw: "Forgot your password?",
+    forgot_pw_title: "Reset Password", forgot_pw_subtitle: "We'll verify your mobile first",
+    reset_password: "Update Password",
+    pw_updated: "Password updated successfully!",
+    take_photo: "Take Photo", choose_gallery: "Choose from Gallery",
+    remove_photo: "Remove Photo", confirm_remove: "Remove profile photo?",
+    photo_updated: "Profile photo updated!", profile_saved: "Profile saved successfully!",
+    save_changes: "Save Changes", member_since: "Member Since",
+    change_photo: "Change Photo"
   },
   hi: {
     nav_home: "होम", nav_about: "परिचय", nav_services: "सेवाएं", nav_team: "टीम",
@@ -86,7 +107,28 @@ const translations = {
     fert_title: "उर्वरक कैलकुलेटर", fert_subtitle: "आपकी फसलों के लिए विज्ञान-आधारित खुराक",
     weather_title: "लाइव मौसम पूर्वानुमान", weather_subtitle: "आपके खेत के लिए रियल-टाइम स्थिति",
     advisor_title: "AI फसल सलाहकार", advisor_subtitle: "आपके लिए सबसे लाभदायक फसल खोजें",
-    schemes_title: "सरकारी योजनाएं", schemes_subtitle: "किसानों के लिए 15+ केंद्रीय सरकारी कार्यक्रम"
+    schemes_title: "सरकारी योजनाएं", schemes_subtitle: "किसानों के लिए 15+ केंद्रीय सरकारी कार्यक्रम",
+    // ===== [OTP-ADDED] OTP + Photo keys =====
+    login_tab_pw: "🔑 पासवर्ड", login_tab_otp: "📱 OTP लॉगिन",
+    send_otp: "OTP भेजें", verify_otp: "OTP सत्यापित करें",
+    change_number: "नंबर बदलें",
+    step_details: "विवरण", step_password: "पासवर्ड",
+    otp_sent: "OTP भेजा गया", otp_enter: "6 अंकों का OTP दर्ज करें",
+    otp_wrong: "गलत OTP। {n} प्रयास शेष।",
+    otp_expired: "OTP की समय सीमा समाप्त।",
+    otp_resend: "OTP दोबारा भेजें",
+    otp_verified: "मोबाइल सत्यापित ✓",
+    otp_locked: "बहुत प्रयास। 10 मिनट बाद प्रयास करें।",
+    resend_in: "{t} में पुनः भेजें",
+    forgot_pw: "पासवर्ड भूल गए?",
+    forgot_pw_title: "पासवर्ड रीसेट", forgot_pw_subtitle: "पहले मोबाइल सत्यापित करें",
+    reset_password: "पासवर्ड अपडेट करें",
+    pw_updated: "पासवर्ड सफलतापूर्वक बदला!",
+    take_photo: "फोटो लें", choose_gallery: "गैलरी से चुनें",
+    remove_photo: "फोटो हटाएं", confirm_remove: "प्रोफ़ाइल फोटो हटाएं?",
+    photo_updated: "प्रोफ़ाइल फोटो अपडेट हुई!", profile_saved: "प्रोफ़ाइल सफलतापूर्वक सहेजी!",
+    save_changes: "बदलाव सहेजें", member_since: "सदस्य तिथि",
+    change_photo: "फोटो बदलें"
   },
   mr: {
     nav_home: "मुख्यपृष्ठ", nav_about: "आमच्याबद्दल", nav_services: "सेवा", nav_team: "टीम",
@@ -124,7 +166,28 @@ const translations = {
     fert_title: "खत कॅल्क्युलेटर", fert_subtitle: "तुमच्या पिकांसाठी विज्ञान-आधारित डोस",
     weather_title: "थेट हवामान अंदाज", weather_subtitle: "तुमच्या शेतासाठी रिअल-टाइम परिस्थिती",
     advisor_title: "AI पीक सल्लागार", advisor_subtitle: "तुमच्यासाठी सर्वात फायदेशीर पीक शोधा",
-    schemes_title: "सरकारी योजना", schemes_subtitle: "शेतकऱ्यांसाठी 15+ केंद्रीय सरकारी कार्यक्रम"
+    schemes_title: "सरकारी योजना", schemes_subtitle: "शेतकऱ्यांसाठी 15+ केंद्रीय सरकारी कार्यक्रम",
+    // ===== [OTP-ADDED] OTP + Photo keys =====
+    login_tab_pw: "🔑 पासवर्ड", login_tab_otp: "📱 OTP लॉगिन",
+    send_otp: "OTP पाठवा", verify_otp: "OTP पडताळा",
+    change_number: "नंबर बदला",
+    step_details: "तपशील", step_password: "पासवर्ड",
+    otp_sent: "OTP पाठवला", otp_enter: "6 अंकी OTP टाका",
+    otp_wrong: "चुकीचा OTP। {n} प्रयत्न शिल्लक।",
+    otp_expired: "OTP कालबाह्य झाला.",
+    otp_resend: "OTP पुन्हा पाठवा",
+    otp_verified: "मोबाइल पडताळले ✓",
+    otp_locked: "खूप प्रयत्न. 10 मिनिटांनी प्रयत्न करा.",
+    resend_in: "{t} मध्ये पुन्हा पाठवा",
+    forgot_pw: "पासवर्ड विसरलात?",
+    forgot_pw_title: "पासवर्ड रीसेट", forgot_pw_subtitle: "आधी मोबाइल पडताळा",
+    reset_password: "पासवर्ड अपडेट करा",
+    pw_updated: "पासवर्ड यशस्वीरित्या बदलला!",
+    take_photo: "फोटो घ्या", choose_gallery: "गॅलरीतून निवडा",
+    remove_photo: "फोटो काढा", confirm_remove: "प्रोफाइल फोटो काढायचा?",
+    photo_updated: "प्रोफाइल फोटो अपडेट झाला!", profile_saved: "प्रोफाइल यशस्वीरित्या सेव्ह झाली!",
+    save_changes: "बदल सेव्ह करा", member_since: "सदस्य तारीख",
+    change_photo: "फोटो बदला"
   }
 };
 
