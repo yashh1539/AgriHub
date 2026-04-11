@@ -676,7 +676,6 @@ Karan Gawali</p>
   </div>
 
   <!-- ══════════ REGISTER MODAL ══════════ -->
-  <!-- [OTP-REPLACED: original single-step form — now 3-step with OTP] -->
   <div class="modal-overlay" id="registerModal">
     <div class="modal-box">
       <button class="modal-close" id="closeRegister" aria-label="Close">✕</button>
@@ -686,106 +685,52 @@ Karan Gawali</p>
         <p data-i18n="register_subtitle">Create your free farmer account</p>
       </div>
 
-      <!-- [OTP-ADDED] Progress bar -->
-      <div class="otp-progress" id="regProgress">
-        <div class="otp-progress-step">
-          <div class="otp-progress-dot active" id="regDot1">1</div>
-          <div class="otp-progress-label" data-i18n="step_details">Details</div>
-        </div>
-        <div class="otp-progress-line" id="regLine1"></div>
-        <div class="otp-progress-step">
-          <div class="otp-progress-dot" id="regDot2">2</div>
-          <div class="otp-progress-label">OTP</div>
-        </div>
-        <div class="otp-progress-line" id="regLine2"></div>
-        <div class="otp-progress-step">
-          <div class="otp-progress-dot" id="regDot3">3</div>
-          <div class="otp-progress-label" data-i18n="step_password">Password</div>
-        </div>
-      </div>
-
-      <!-- Step 1: Name + Mobile -->
-      <div class="otp-step active" id="reg-step-1">
+      <form class="modal-form" id="registerForm" novalidate>
         <div class="form-group">
           <label for="registerName">Full Name</label>
           <input type="text" id="registerName" name="name" placeholder="Enter your full name" minlength="3"
-            autocomplete="name">
+            autocomplete="name" required>
           <span class="field-error" id="registerNameError"></span>
         </div>
         <div class="form-group">
-          <label for="registerMobile">Mobile Number</label>
+          <label for="registerMobile" data-i18n="login_mobile">Mobile Number</label>
           <div class="input-wrapper">
             <span class="input-prefix">+91</span>
             <input type="tel" id="registerMobile" name="mobile" placeholder="Enter 10-digit mobile number"
-              maxlength="10" autocomplete="tel" inputmode="numeric">
+              maxlength="10" autocomplete="tel" inputmode="numeric" required>
           </div>
           <span class="field-error" id="registerMobileError"></span>
         </div>
-        <div id="regStep1Alert" class="form-alert hidden"></div>
-        <button type="button" class="btn-form-submit" id="regSendOTPBtn">
-          <span class="btn-text" data-i18n="send_otp">Send OTP</span>
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="registerPassword" name="password" placeholder="Minimum 6 characters"
+              minlength="6" autocomplete="new-password" required>
+            <button type="button" class="toggle-password" aria-label="Toggle password visibility">👁️</button>
+          </div>
+          <span class="field-error" id="registerPasswordError"></span>
+        </div>
+        <div class="form-group">
+          <label for="registerConfirmPassword">Confirm Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="registerConfirmPassword" name="confirmPassword"
+              placeholder="Re-enter your password" autocomplete="new-password" required>
+          </div>
+          <span class="field-error" id="registerConfirmPasswordError"></span>
+        </div>
+        <div class="form-terms">
+          <input type="checkbox" id="registerTerms" required>
+          <label for="registerTerms">I agree to the <a href="#" class="link-btn">Terms of Service</a> and <a href="#"
+              class="link-btn">Privacy Policy</a></label>
+        </div>
+        <div id="registerAlert" class="form-alert hidden"></div>
+        <button type="submit" class="btn-form-submit" id="registerSubmit">
+          <span class="btn-text" data-i18n="register_btn">Create Account</span>
           <span class="btn-spinner hidden">⟳</span>
         </button>
-        <p class="modal-switch">Already have an account? <button type="button" class="link-btn" id="switchToLogin">Login
-            here</button></p>
-      </div>
-
-      <!-- Step 2: OTP Verification -->
-      <div class="otp-step" id="reg-step-2">
-        <button class="otp-back-link" id="regOTPBack">← <span data-i18n="change_number">Change number</span></button>
-        <p class="otp-info-text" id="regOTPInfoText"><span data-i18n="otp_sent">OTP sent to</span> <strong id="regOTPMaskedMobile"></strong></p>
-        <p class="otp-info-text" style="margin-top:2px;"><span data-i18n="otp_enter">Enter the 6-digit OTP</span></p>
-        <div class="otp-boxes" id="regOTPBoxes">
-          <input class="otp-box" type="tel" maxlength="1" inputmode="numeric" data-otp id="otp-r-1" autocomplete="one-time-code">
-          <input class="otp-box" type="tel" maxlength="1" inputmode="numeric" data-otp id="otp-r-2">
-          <input class="otp-box" type="tel" maxlength="1" inputmode="numeric" data-otp id="otp-r-3">
-          <input class="otp-box" type="tel" maxlength="1" inputmode="numeric" data-otp id="otp-r-4">
-          <input class="otp-box" type="tel" maxlength="1" inputmode="numeric" data-otp id="otp-r-5">
-          <input class="otp-box" type="tel" maxlength="1" inputmode="numeric" data-otp id="otp-r-6">
-        </div>
-        <div class="otp-timer-row">
-          <span class="otp-timer" id="regOTPTimer"></span>
-          <button class="otp-resend-btn" id="regOTPResend" disabled data-i18n="otp_resend">Resend OTP</button>
-        </div>
-        <div id="regOTPAlert" class="form-alert hidden" style="margin-top:10px;"></div>
-        <button type="button" class="btn-form-submit" id="regVerifyOTPBtn" style="margin-top:14px;">
-          <span class="btn-text" data-i18n="verify_otp">Verify OTP</span>
-          <span class="btn-spinner hidden">⟳</span>
-        </button>
-      </div>
-
-      <!-- Step 3: Password -->
-      <div class="otp-step" id="reg-step-3">
-        <div class="mobile-verified-badge" style="margin-bottom:14px;">✅ <span data-i18n="otp_verified">Mobile verified</span></div>
-        <form class="modal-form" id="registerForm" novalidate>
-          <div class="form-group">
-            <label for="registerPassword">Password</label>
-            <div class="input-wrapper">
-              <input type="password" id="registerPassword" name="password" placeholder="Minimum 6 characters"
-                minlength="6" autocomplete="new-password" required>
-              <button type="button" class="toggle-password" aria-label="Toggle password visibility">👁️</button>
-            </div>
-            <span class="field-error" id="registerPasswordError"></span>
-          </div>
-          <div class="form-group">
-            <label for="registerConfirmPassword">Confirm Password</label>
-            <div class="input-wrapper">
-              <input type="password" id="registerConfirmPassword" name="confirmPassword"
-                placeholder="Re-enter your password" autocomplete="new-password" required>
-            </div>
-            <span class="field-error" id="registerConfirmPasswordError"></span>
-          </div>
-          <div class="form-terms">
-            <input type="checkbox" id="registerTerms" required>
-            <label for="registerTerms">I agree to the <a href="#" class="link-btn">Terms of Service</a> and <a href="#"
-                class="link-btn">Privacy Policy</a></label>
-          </div>
-          <div id="registerAlert" class="form-alert hidden"></div>
-          <button type="submit" class="btn-form-submit" id="registerSubmit">
-            <span class="btn-text" data-i18n="register_btn">Create Account</span>
-            <span class="btn-spinner hidden">⟳</span>
-          </button>
-        </form>
+      </form>
+      <div class="modal-switch">
+        <p>Already have an account? <button type="button" class="link-btn" id="switchToLogin">Login here</button></p>
       </div>
     </div>
   </div>
